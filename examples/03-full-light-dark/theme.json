@@ -1,0 +1,36 @@
+{
+  "colors": {
+    "primary": "#FF9F43",
+    "primaryDark": "#D97B1E",
+    "primaryLight": "#FFC078",
+    "secondary": "#54A0FF",
+    "background": "#161412",
+    "surface": "#221E1A",
+    "card": "#2B2520",
+    "textPrimary": "#F5EFE8",
+    "textSecondary": "#B8ADA2",
+    "onPrimary": "#1A1208",
+    "error": "#FF6B6B",
+    "link": "#74B9FF"
+  },
+  "light": {
+    "colors": {
+      "primary": "#D97706",
+      "primaryDark": "#B45309",
+      "primaryLight": "#F59E0B",
+      "secondary": "#2563EB",
+      "background": "#F6EFE4",
+      "surface": "#FBF6EE",
+      "card": "#FFFDF8",
+      "textPrimary": "#2B2118",
+      "textSecondary": "#6E5D4E",
+      "onPrimary": "#FFFFFF",
+      "error": "#DC2626",
+      "link": "#1D4ED8"
+    }
+  },
+  "shapes": {
+    "cardRadiusDp": "10dp",
+    "cardStrokeDp": "1dp"
+  }
+}

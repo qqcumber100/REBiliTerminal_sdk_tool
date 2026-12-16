@@ -1,0 +1,15 @@
+{
+  "primary": "#0284C7",
+  "primaryDark": "#0369A1",
+  "primaryLight": "#38BDF8",
+  "secondary": "#6D28D9",
+  "background": "#F0F5FA",
+  "surface": "#F8FAFC",
+  "card": "#FFFFFF",
+  "textPrimary": "#0F172A",
+  "textSecondary": "#475569",
+  "onPrimary": "#FFFFFF",
+  "onSurface": "#0F172A",
+  "error": "#DC2626",
+  "link": "#0369A1"
+}

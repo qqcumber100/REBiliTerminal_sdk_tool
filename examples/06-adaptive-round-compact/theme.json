@@ -1,0 +1,47 @@
+{
+  "shapes": {
+    "cardRadiusDp": "8dp",
+    "cardStrokeDp": "1dp"
+  },
+  "rules": [
+    {
+      "id": "round_big_radius",
+      "when": {
+        "shape": "round"
+      },
+      "apply": {
+        "shapes": {
+          "cardRadiusDp": "16dp"
+        }
+      }
+    },
+    {
+      "id": "compact_screen_tight_title",
+      "when": {
+        "maxWidthDp": 200
+      },
+      "apply": {
+        "typography": {
+          "pageTitleSp": "12sp",
+          "cardTitleSp": "11sp"
+        },
+        "shapes": {
+          "cardRadiusDp": "6dp",
+          "cardStrokeDp": "0dp"
+        }
+      }
+    },
+    {
+      "id": "low_power_static",
+      "when": {
+        "lowPowerOnly": true
+      },
+      "apply": {
+        "effects": {
+          "glassEnabled": "@off",
+          "ambientGlowEnabled": "@off"
+        }
+      }
+    }
+  ]
+}

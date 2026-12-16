@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sec_color",
+    "title": "极光自定义",
+    "type": "section",
+    "default": ""
+  },
+  {
+    "id": "accent",
+    "title": "强调主色",
+    "type": "color",
+    "default": "#22D3EE",
+    "bindTarget": "colors.primary"
+  },
+  {
+    "id": "radius",
+    "title": "卡片圆角",
+    "type": "slider",
+    "min": 0,
+    "max": 24,
+    "default": 12,
+    "unit": "dp",
+    "bindTarget": "shapes.cardRadiusDp"
+  },
+  {
+    "id": "glass",
+    "title": "玻璃质感",
+    "type": "switch",
+    "default": "false",
+    "bindTarget": "effects.glassEnabled"
+  }
+]

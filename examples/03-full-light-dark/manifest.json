@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "org.rebili.example.full_day_night",
+  "name": "示例3·完整明暗琥珀",
+  "author": "RE:BiliClient",
+  "version": "1.0.0",
+  "extends": "builtin.material3",
+  "requires": [
+    "colors.semantic",
+    "shapes.radius"
+  ],
+  "optional": [
+    "effects.ambient_glow"
+  ],
+  "supportedScopes": [
+    "global"
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/zisekongling/REBiliTerminal_sdk_tool/main/schemas/theme.schema.json",
+  "title": "RE:哔哩终端 .rebtheme theme.json (Schema v1)",
+  "description": "定义核心设计令牌、亮色校色、单页局部覆盖、屏幕自适应规则、专属声明式设置与包内图标映射。",
+  "type": "object",
+  "$defs": {
+    "specialSemantic": {
+      "type": "string",
+      "enum": ["@inherit", "@follow", "@off", "@reset"]
+    },
+    "colorValue": {
+      "oneOf": [
+        { "$ref": "#/$defs/specialSemantic" },
+        { "type": "string", "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$" },
+        { "type": "string", "pattern": "^\\$(color|setting)\\.[a-zA-Z0-9_.-]+$" }
+      ]
+    },
+    "dpValue": {
+      "oneOf": [
+        { "$ref": "#/$defs/specialSemantic" },
+        { "type": "number", "minimum": 0, "maximum": 999 },
+        { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?dp$" },
+        { "type": "string", "pattern": "^\\$setting\\.[a-zA-Z0-9_.-]+$" }
+      ]
+    },
+    "spValue": {
+      "oneOf": [
+        { "$ref": "#/$defs/specialSemantic" },
+        { "type": "number", "minimum": 8, "maximum": 32 },
+        { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?sp$" },
+        { "type": "string", "pattern": "^\\$setting\\.[a-zA-Z0-9_.-]+$" }
+      ]
+    },
+    "boolOrSpecial": {
+      "oneOf": [
+        { "type": "boolean" },
+        { "$ref": "#/$defs/specialSemantic" },
+        { "type": "string", "enum": ["true", "false"] }
+      ]
+    },
+    "tokenBlock": {
+      "type": "object",
+      "properties": {
+        "colors": {
+          "type": "object",
+          "properties": {
+            "primary": { "$ref": "#/$defs/colorValue" },
+            "primaryDark": { "$ref": "#/$defs/colorValue" },
+            "primaryLight": { "$ref": "#/$defs/colorValue" },
+            "secondary": { "$ref": "#/$defs/colorValue" },
+            "surface": { "$ref": "#/$defs/colorValue" },
+            "card": { "$ref": "#/$defs/colorValue" },
+            "background": { "$ref": "#/$defs/colorValue" },
+            "textPrimary": { "$ref": "#/$defs/colorValue" },
+            "textSecondary": { "$ref": "#/$defs/colorValue" },
+            "onPrimary": { "$ref": "#/$defs/colorValue" },
+            "onSurface": { "$ref": "#/$defs/colorValue" },
+            "error": { "$ref": "#/$defs/colorValue" },
+            "link": { "$ref": "#/$defs/colorValue" }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "properties": {
+            "pageTitleSp": { "$ref": "#/$defs/spValue" },
+            "cardTitleSp": { "$ref": "#/$defs/spValue" },
+            "bodySp": { "$ref": "#/$defs/spValue" },
+            "captionSp": { "$ref": "#/$defs/spValue" },
+            "lineSpacingMultiplier": {
+              "oneOf": [
+                { "$ref": "#/$defs/specialSemantic" },
+                { "type": "number", "minimum": 0.7, "maximum": 2.0 }
+              ]
+            },
+            "fontAsset": {
+              "oneOf": [
+                { "$ref": "#/$defs/specialSemantic" },
+                { "type": "string", "pattern": "^assets/fonts/.+\\.(ttf|otf|ttc)$" }
+              ]
+            }
+          }
+        },
+        "shapes": {
+          "type": "object",
+          "properties": {
+            "cardRadiusDp": { "$ref": "#/$defs/dpValue" },
+            "buttonRadiusDp": { "$ref": "#/$defs/dpValue" },
+            "dialogRadiusDp": { "$ref": "#/$defs/dpValue" },
+            "cardStrokeDp": {
+              "oneOf": [
+                { "$ref": "#/$defs/specialSemantic" },
+                { "type": "number", "minimum": 0, "maximum": 8 },
+                { "type": "string", "pattern": "^[0-8](\\.[0-9]+)?dp$" }
+              ]
+            }
+          }
+        },
+        "effects": {
+          "type": "object",
+          "properties": {
+            "glassEnabled": { "$ref": "#/$defs/boolOrSpecial" },
+            "glassPreset": {
+              "type": "string",
+              "enum": ["balanced", "steady", "crystal", "@inherit", "@follow", "@off", "@reset"]
+            },
+            "ambientGlowEnabled": { "$ref": "#/$defs/boolOrSpecial" },
+            "backgroundScrimPercent": {
+              "oneOf": [
+                { "$ref": "#/$defs/specialSemantic" },
+                { "type": "integer", "minimum": 0, "maximum": 100 }
+              ]
+            },
+            "backgroundAsset": {
+              "oneOf": [
+                { "$ref": "#/$defs/specialSemantic" },
+                { "type": "string", "pattern": "^assets/backgrounds/.+\\.(png|jpg|jpeg|webp)$" }
+              ]
+            }
+          }
+        },
+        "components": {
+          "type": "object",
+          "properties": {
+            "switchWidgetKind": {
+              "type": "string",
+              "enum": ["m3_material_switch", "classic_switch_material", "@inherit", "@follow", "@off", "@reset"]
+            },
+            "menuStyle": {
+              "type": "string",
+              "enum": ["icon", "text", "@inherit", "@follow", "@off", "@reset"]
+            },
+            "videoCardStyle": {
+              "type": "string",
+              "enum": ["default", "compact", "cover_top", "@inherit", "@follow", "@off", "@reset"]
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [{ "$ref": "#/$defs/tokenBlock" }],
+  "properties": {
+    "light": {
+      "description": "亮色模式专属令牌覆写（省略时沿用顶层暗色令牌）。",
+      "$ref": "#/$defs/tokenBlock"
+    },
+    "icons": {
+      "type": "object",
+      "description": "包内图标映射（key -> assets/icons/*.png|webp）。",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^assets/icons/.+\\.(png|webp)$"
+      }
+    },
+    "pages": {
+      "type": "object",
+      "description": "按宿主稳定 pageId 声明单页局部覆写与声明式布局（禁止覆盖伪装页）。",
+      "propertyNames": {
+        "enum": [
+          "home.recommend",
+          "video.detail",
+          "downloads.list",
+          "settings.appearance",
+          "menu.main",
+          "user.history",
+          "favorite.videos",
+          "message.center",
+          "search.main",
+          "dynamic.feed",
+          "reply.detail",
+          "user.profile",
+          "user.myspace",
+          "player.main"
+        ]
+      },
+      "additionalProperties": {
+        "allOf": [
+          { "$ref": "#/$defs/tokenBlock" },
+          {
+            "type": "object",
+            "properties": {
+              "region": { "type": "string" },
+              "component": { "type": "string" },
+              "template": { "type": "string", "enum": ["default", "compact", "grid"] },
+              "hiddenComponents": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "仅允许隐藏非必要组件（如 topbar_clock）；永久禁止隐藏 topbar_back / topbar_title / action_play / action_play_pause。"
+              },
+              "reorderedComponents": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "rules": {
+      "type": "array",
+      "description": "基于有效窗口 dp、形状、字体缩放、API 与低功耗状态的自适应规则。",
+      "items": {
+        "type": "object",
+        "required": ["when", "apply"],
+        "properties": {
+          "id": { "type": "string" },
+          "when": {
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "shape": { "type": "string", "enum": ["round", "square", "rect"] },
+              "maxWidthDp": { "type": "number", "minimum": 80 },
+              "minWidthDp": { "type": "number", "minimum": 80 },
+              "minFontScale": { "type": "number", "minimum": 0.5 },
+              "maxApiLevel": { "type": "integer", "minimum": 19 },
+              "lowPowerOnly": { "type": "boolean" }
+            }
+          },
+          "apply": { "$ref": "#/$defs/tokenBlock" }
+        }
+      }
+    },
+    "settings": {
+      "type": "array",
+      "description": "主题专属声明式设置（手表端 ThemeSettingsActivity 自动渲染动态表单）。",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "type"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z0-9_.-]+$" },
+          "title": { "type": "string", "minLength": 1 },
+          "type": {
+            "type": "string",
+            "enum": ["switch", "single_choice", "slider", "number", "color", "image", "font", "section"]
+          },
+          "default": { "type": ["string", "number", "boolean"] },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "unit": { "type": "string" },
+          "bindTarget": {
+            "type": "string",
+            "enum": [
+              "colors.primary",
+              "colors.secondary",
+              "colors.background",
+              "colors.surface",
+              "colors.card",
+              "colors.textPrimary",
+              "colors.textSecondary",
+              "colors.link",
+              "shapes.cardRadiusDp",
+              "shapes.buttonRadiusDp",
+              "shapes.cardStrokeDp",
+              "typography.pageTitleSp",
+              "typography.cardTitleSp",
+              "typography.lineSpacingMultiplier",
+              "typography.fontAsset",
+              "effects.glassEnabled",
+              "effects.ambientGlowEnabled",
+              "effects.backgroundAsset",
+              "components.menuStyle",
+              "components.videoCardStyle"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "template": "compact",
+  "shapes": {
+    "cardRadiusDp": "10dp"
+  }
+}

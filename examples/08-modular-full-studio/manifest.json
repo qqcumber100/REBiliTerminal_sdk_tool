@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "org.rebili.example.modular_aurora",
+  "name": "示例8·模块化极光完整主题",
+  "author": "RE:BiliClient",
+  "version": "1.0.0",
+  "minHostVersion": "26.12.16",
+  "extends": "builtin.material3",
+  "requires": [
+    "colors.semantic",
+    "shapes.radius",
+    "settings.declarative",
+    "scope.page",
+    "layout.template"
+  ],
+  "optional": [
+    "effects.glass",
+    "effects.ambient_glow"
+  ],
+  "supportedScopes": [
+    "global",
+    "page"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "org.rebili.example.adaptive_watch",
+  "name": "示例6·圆屏与紧凑屏自适应",
+  "author": "RE:BiliClient",
+  "version": "1.0.0",
+  "extends": "builtin.material3",
+  "requires": [
+    "shapes.radius",
+    "typography.scale"
+  ],
+  "optional": [],
+  "supportedScopes": [
+    "global"
+  ]
+}

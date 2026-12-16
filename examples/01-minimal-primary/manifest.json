@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "org.rebili.example.minimal_ocean",
+  "name": "示例1·极简深海主色",
+  "author": "RE:BiliClient",
+  "version": "1.0.0",
+  "extends": "builtin.material3",
+  "requires": [
+    "colors.semantic"
+  ],
+  "optional": [],
+  "supportedScopes": [
+    "global"
+  ]
+}

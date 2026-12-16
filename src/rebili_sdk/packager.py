@@ -1,0 +1,225 @@
+"""`.rebtheme` 打包（build）、解包（unpack）、深度审查（inspect）与差异对比（diff）。"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+import zipfile
+
+from rebili_sdk.builtins_catalog import build_builtin_themes
+from rebili_sdk.compiler import compile_theme_directory
+from rebili_sdk.resolver import ThemeResolver
+from rebili_sdk.tokens import AppearanceScope, SCREEN_PRESETS, ScreenProfile
+from rebili_sdk.validator import ValidationReport, validate_manifest_and_theme, validate_rebtheme_zip
+
+
+def load_theme_source(target: str | Path) -> tuple[ValidationReport, dict[str, bytes]]:
+    """统一加载主题源码目录或 `.rebtheme` 包，返回 `(ValidationReport, asset_files)`。"""
+    p = Path(target)
+    if p.is_dir():
+        comp = compile_theme_directory(p)
+        if not comp.ok or comp.manifest is None or comp.theme is None:
+            return (
+                ValidationReport(ok=False, errors=comp.errors, warnings=comp.warnings),
+                comp.asset_files,
+            )
+        report = validate_manifest_and_theme(comp.manifest, comp.theme, asset_files=comp.asset_files)
+        report.warnings = comp.warnings + report.warnings
+        return report, comp.asset_files
+
+    if p.is_file():
+        report = validate_rebtheme_zip(p)
+        assets: dict[str, bytes] = {}
+        if report.ok:
+            with zipfile.ZipFile(p, "r") as zf:
+                for name in report.assets:
+                    assets[name] = zf.read(name)
+        return report, assets
+
+    return ValidationReport(ok=False, errors=[f"目标路径不存在: {p}"]), {}
+
+
+def build_rebtheme(source_dir: str | Path, output_file: str | Path) -> dict[str, Any]:
+    """编译多文件/单文件源码目录并打包为严格自校验的 `.rebtheme` 文件。"""
+    src = Path(source_dir)
+    out = Path(output_file)
+
+    comp = compile_theme_directory(src)
+    if not comp.ok or comp.manifest is None or comp.theme is None:
+        return {
+            "ok": False,
+            "errors": comp.errors,
+            "warnings": comp.warnings,
+            "output": None,
+        }
+
+    report = validate_manifest_and_theme(comp.manifest, comp.theme, asset_files=comp.asset_files)
+    all_warnings = comp.warnings + report.warnings
+    if not report.ok:
+        return {
+            "ok": False,
+            "errors": report.errors,
+            "warnings": all_warnings,
+            "contrastChecks": report.contrast_checks,
+            "output": None,
+        }
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    manifest_bytes = json.dumps(comp.manifest, ensure_ascii=False, indent=2).encode("utf-8")
+    theme_bytes = json.dumps(comp.theme, ensure_ascii=False, indent=2).encode("utf-8")
+
+    # 使用固定时间戳保证确定性可复现打包（连续两次构建 SHA-256 一致）
+    fixed_dt = (2026, 12, 16, 0, 0, 0)
+    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for arcname, payload in [
+            ("manifest.json", manifest_bytes),
+            ("theme.json", theme_bytes),
+            *sorted(comp.asset_files.items()),
+        ]:
+            zi = zipfile.ZipInfo(filename=arcname, date_time=fixed_dt)
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zf.writestr(zi, payload)
+
+    # 打包完成后立刻以宿主同款 ZIP 安全校验器二次复验
+    verify = validate_rebtheme_zip(out)
+    if not verify.ok:
+        out.unlink(missing_ok=True)
+        return {
+            "ok": False,
+            "errors": verify.errors,
+            "warnings": all_warnings + verify.warnings,
+            "output": None,
+        }
+
+    raw_out = out.read_bytes()
+    return {
+        "ok": True,
+        "themeId": comp.manifest["id"],
+        "version": comp.manifest["version"],
+        "output": str(out),
+        "sizeBytes": len(raw_out),
+        "sha256": hashlib.sha256(raw_out).hexdigest(),
+        "fileCount": 2 + len(comp.asset_files),
+        "assets": sorted(comp.asset_files.keys()),
+        "warnings": all_warnings,
+        "contrastChecks": report.contrast_checks,
+    }
+
+
+def unpack_rebtheme(package_file: str | Path, out_dir: str | Path) -> dict[str, Any]:
+    """安全校验后解包 `.rebtheme` 到目标目录。"""
+    pkg = Path(package_file)
+    dest = Path(out_dir)
+    verify = validate_rebtheme_zip(pkg)
+    if not verify.ok:
+        return {"ok": False, "errors": verify.errors, "warnings": verify.warnings}
+
+    dest.mkdir(parents=True, exist_ok=True)
+    extracted: list[str] = []
+    with zipfile.ZipFile(pkg, "r") as zf:
+        for info in zf.infolist():
+            if info.is_dir() or info.filename.endswith("/"):
+                continue
+            target = (dest / info.filename).resolve()
+            if not str(target).startswith(str(dest.resolve())):
+                return {"ok": False, "errors": [f"拒绝越界解包路径: {info.filename}"]}
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(zf.read(info))
+            extracted.append(info.filename)
+
+    return {
+        "ok": True,
+        "themeId": verify.manifest["id"] if verify.manifest else None,
+        "outputDir": str(dest),
+        "extractedFiles": sorted(extracted),
+        "warnings": verify.warnings,
+    }
+
+
+def inspect_theme(
+    target: str | Path,
+    page_id: str | None = None,
+    screen_preset: str = "round_466",
+    is_light_mode: bool = False,
+    setting_values: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """深度解析主题在指定页面、屏幕与明暗模式下的 7 层最终快照与完整溯源。"""
+    report, _ = load_theme_source(target)
+    if not report.ok or report.manifest is None or report.theme is None:
+        return {"ok": False, "errors": report.errors, "warnings": report.warnings}
+
+    tid = report.manifest["id"]
+    resolver = ThemeResolver(extra_themes={tid: {"manifest": report.manifest, "theme": report.theme}})
+    scope = AppearanceScope.page(page_id) if page_id else AppearanceScope.global_scope()
+    screen = SCREEN_PRESETS.get(screen_preset, ScreenProfile())
+    resolved = resolver.resolve(
+        active_theme_id=tid,
+        is_light_mode=is_light_mode,
+        scope=scope,
+        setting_values=setting_values,
+        screen=screen,
+    )
+    return {
+        "ok": True,
+        "manifest": report.manifest,
+        "warnings": report.warnings,
+        "contrastChecks": report.contrast_checks,
+        "resolved": resolved.to_dict(),
+    }
+
+
+def diff_themes(
+    target_a: str | Path,
+    target_b: str | Path,
+    page_id: str | None = None,
+    screen_preset: str = "round_466",
+    is_light_mode: bool = False,
+) -> dict[str, Any]:
+    """对比两个主题（支持内置主题 ID 如 `builtin.scheme.bilibili_pink` 或本地目录/`.rebtheme`）的最终解析差异。"""
+    builtins = build_builtin_themes()
+    extra: dict[str, dict[str, Any]] = {}
+
+    def _resolve_id(ref: str | Path) -> tuple[str | None, list[str]]:
+        s = str(ref)
+        if s in builtins:
+            return s, []
+        rep, _ = load_theme_source(ref)
+        if not rep.ok or rep.manifest is None or rep.theme is None:
+            return None, rep.errors
+        tid = rep.manifest["id"]
+        extra[tid] = {"manifest": rep.manifest, "theme": rep.theme}
+        return tid, []
+
+    id_a, err_a = _resolve_id(target_a)
+    id_b, err_b = _resolve_id(target_b)
+    if err_a or err_b or id_a is None or id_b is None:
+        return {"ok": False, "errors": err_a + err_b}
+
+    resolver = ThemeResolver(extra_themes=extra)
+    scope = AppearanceScope.page(page_id) if page_id else AppearanceScope.global_scope()
+    screen = SCREEN_PRESETS.get(screen_preset, ScreenProfile())
+
+    res_a = resolver.resolve(active_theme_id=id_a, is_light_mode=is_light_mode, scope=scope, screen=screen)
+    res_b = resolver.resolve(active_theme_id=id_b, is_light_mode=is_light_mode, scope=scope, screen=screen)
+
+    flat_a = res_a.flat_values()
+    flat_b = res_b.flat_values()
+    changes: list[dict[str, Any]] = []
+    for k in sorted(set(flat_a.keys()) | set(flat_b.keys())):
+        if flat_a.get(k) != flat_b.get(k):
+            changes.append({"token": k, "before": flat_a.get(k), "after": flat_b.get(k)})
+
+    return {
+        "ok": True,
+        "baseThemeId": id_a,
+        "targetThemeId": id_b,
+        "scope": scope.stable_key,
+        "isLightMode": is_light_mode,
+        "screenPreset": screen_preset,
+        "diffCount": len(changes),
+        "changes": changes,
+        "layoutBefore": res_a.page_layout.to_dict(),
+        "layoutAfter": res_b.page_layout.to_dict(),
+    }

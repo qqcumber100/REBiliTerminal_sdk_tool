@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.rebili.example.video_detail_compact",
+  "name": "示例4·仅修改视频详情页",
+  "author": "RE:BiliClient",
+  "version": "1.0.0",
+  "extends": "builtin.material3",
+  "requires": [
+    "scope.page",
+    "layout.template"
+  ],
+  "optional": [],
+  "supportedScopes": [
+    "page",
+    "region"
+  ]
+}

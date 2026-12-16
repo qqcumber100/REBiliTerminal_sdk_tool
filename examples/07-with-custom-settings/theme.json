@@ -1,0 +1,41 @@
+{
+  "colors": {
+    "primary": "#7C5CFF",
+    "secondary": "#38BDF8"
+  },
+  "shapes": {
+    "cardRadiusDp": "12dp",
+    "cardStrokeDp": "1dp"
+  },
+  "settings": [
+    {
+      "id": "card_opacity",
+      "title": "卡片不透明度",
+      "type": "slider",
+      "min": 20,
+      "max": 100,
+      "default": 80,
+      "unit": "%",
+      "bindTarget": "theme.cardOpacity"
+    },
+    {
+      "id": "accent_preset",
+      "title": "强调色预设",
+      "type": "single_choice",
+      "options": [
+        "violet",
+        "cyan",
+        "amber"
+      ],
+      "default": "violet",
+      "bindTarget": "theme.accentPreset"
+    },
+    {
+      "id": "compact_cards",
+      "title": "紧凑卡片边距",
+      "type": "switch",
+      "default": "false",
+      "bindTarget": "theme.compactCards"
+    }
+  ]
+}

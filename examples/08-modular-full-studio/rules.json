@@ -1,0 +1,37 @@
+[
+  {
+    "id": "round_big_radius",
+    "when": {
+      "shape": "round"
+    },
+    "apply": {
+      "shapes": {
+        "cardRadiusDp": "14dp"
+      }
+    }
+  },
+  {
+    "id": "compact_narrow",
+    "when": {
+      "maxWidthDp": 200
+    },
+    "apply": {
+      "typography": {
+        "pageTitleSp": "12sp",
+        "cardTitleSp": "11sp"
+      }
+    }
+  },
+  {
+    "id": "low_power_off",
+    "when": {
+      "lowPowerOnly": true
+    },
+    "apply": {
+      "effects": {
+        "glassEnabled": "@off",
+        "ambientGlowEnabled": "@off"
+      }
+    }
+  }
+]

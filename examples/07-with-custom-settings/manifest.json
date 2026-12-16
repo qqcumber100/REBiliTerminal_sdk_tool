@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "org.rebili.example.configurable",
+  "name": "示例7·带独立设置项主题",
+  "author": "RE:BiliClient",
+  "version": "1.0.0",
+  "extends": "builtin.material3",
+  "requires": [
+    "settings.declarative",
+    "colors.semantic"
+  ],
+  "optional": [
+    "effects.glass"
+  ],
+  "supportedScopes": [
+    "global"
+  ]
+}

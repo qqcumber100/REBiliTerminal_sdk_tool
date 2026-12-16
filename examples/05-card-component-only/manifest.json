@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "org.rebili.example.card_mixin",
+  "name": "示例5·仅卡片组件混搭包",
+  "author": "RE:BiliClient",
+  "version": "1.0.0",
+  "requires": [
+    "scope.component",
+    "shapes.radius",
+    "shapes.stroke"
+  ],
+  "optional": [],
+  "supportedScopes": [
+    "component"
+  ]
+}

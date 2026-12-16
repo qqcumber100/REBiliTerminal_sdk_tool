@@ -1,0 +1,15 @@
+{
+  "pages": {
+    "video.detail": {
+      "region": "actions",
+      "template": "compact",
+      "colors": {
+        "primary": "#00D2D3"
+      },
+      "shapes": {
+        "cardRadiusDp": "12dp",
+        "cardStrokeDp": "1dp"
+      }
+    }
+  }
+}

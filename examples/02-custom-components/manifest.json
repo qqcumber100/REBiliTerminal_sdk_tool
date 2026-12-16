@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "org.rebili.example.custom_components",
+  "name": "示例2·自定义组件风格",
+  "author": "RE:BiliClient",
+  "version": "1.0.0",
+  "extends": "builtin.material3",
+  "requires": [
+    "shapes.radius",
+    "shapes.stroke"
+  ],
+  "optional": [
+    "effects.glass"
+  ],
+  "supportedScopes": [
+    "global",
+    "component"
+  ]
+}

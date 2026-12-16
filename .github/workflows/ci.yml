@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: pip install -e .
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify CLI contracts & examples
+        run: |
+          rebili-sdk contracts --json > /dev/null
+          rebili-sdk plugin list --json > /dev/null
+          for d in examples/*/; do
+            rebili-sdk theme validate "$d" --json
+          done

@@ -1,0 +1,13 @@
+{
+  "shapes": {
+    "cardRadiusDp": "12dp",
+    "buttonRadiusDp": "18dp",
+    "dialogRadiusDp": "14dp",
+    "cardStrokeDp": "1dp"
+  },
+  "typography": {
+    "pageTitleSp": "14sp",
+    "cardTitleSp": "13sp",
+    "lineSpacingMultiplier": 1.0
+  }
+}

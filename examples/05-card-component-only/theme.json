@@ -1,0 +1,9 @@
+{
+  "colors": {
+    "card": "#232B3A"
+  },
+  "shapes": {
+    "cardRadiusDp": "16dp",
+    "cardStrokeDp": "1.5dp"
+  }
+}

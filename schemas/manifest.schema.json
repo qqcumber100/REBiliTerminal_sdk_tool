@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/zisekongling/REBiliTerminal_sdk_tool/main/schemas/manifest.schema.json",
+  "title": "RE:哔哩终端 .rebtheme manifest.json (Schema v1)",
+  "description": "描述 .rebtheme 主题包的身份、版本、继承关系、宿主能力依赖与支持作用域。",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "author", "version"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "协议版本号，当前宿主仅支持 1。"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?!builtin\\.)[a-z0-9]+(\\.[a-z0-9_-]+)+$",
+      "description": "反向域名稳定主题 ID（如 org.example.ocean）；builtin. 前缀为宿主内置保留。"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "手表端显示的主题名称。"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "作者名。"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "语义版本号（如 1.0.0）。"
+    },
+    "minHostVersion": {
+      "type": "string",
+      "description": "最低兼容宿主版本（如 26.12.16）。"
+    },
+    "extends": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9_-]+)+$",
+      "description": "父主题 ID（如 builtin.material3 / builtin.classic / builtin.scheme.classic_terminal），最大继承深度 8，禁止循环继承。",
+      "examples": [
+        "builtin.material3",
+        "builtin.classic",
+        "builtin.scheme.classic_terminal",
+        "builtin.scheme.bilibili_pink"
+      ]
+    },
+    "requires": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "必需宿主能力列表；存在未知能力时宿主拒绝启用。",
+      "items": {
+        "type": "string",
+        "enum": [
+          "colors.semantic",
+          "typography.scale",
+          "shapes.radius",
+          "shapes.stroke",
+          "effects.glass",
+          "effects.ambient_glow",
+          "effects.background_scrim",
+          "layout.template",
+          "motion.transition",
+          "settings.declarative",
+          "scope.page",
+          "scope.component"
+        ]
+      }
+    },
+    "optional": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "可选宿主能力列表；宿主不支持时记录告警并静态回退。",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supportedScopes": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "声明覆盖的作用域。",
+      "items": {
+        "type": "string",
+        "enum": ["global", "module", "page", "region", "component"]
+      }
+    }
+  }
+}

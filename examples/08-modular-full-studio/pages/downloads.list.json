@@ -1,0 +1,6 @@
+{
+  "template": "compact",
+  "hiddenComponents": [
+    "topbar_clock"
+  ]
+}
