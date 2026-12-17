@@ -4,7 +4,7 @@
 
 ## 1. 已正式落地：`theme`（`.rebtheme` Schema v1）
 
-- 对应主仓分支：`appearance_system_refactoring`
+- 对应主仓分支：[`zisekongling/BiliTerminal-RE`](https://github.com/zisekongling/BiliTerminal-RE) 的 `appearance_system_refactoring` 分支（本地工程目录名 `ReBiliClient`）
 - 运行方式：纯数据 ZIP 包，安装期安全校验 + 解包资产，零第三方代码执行。
 - 宿主已落地的完整生命周期：
   - `ThemePackageCodec` + `ThemeValidator` + `ThemeAssetManager`

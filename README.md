@@ -1,6 +1,6 @@
 # REBiliTerminal SDK Tool (`rebili-sdk`)
 
-面向 **RE:哔哩终端（ReBiliClient）** `appearance_system_refactoring` 分支的官方插件开发 SDK，**零第三方依赖**（仅需 Python 3.10+），专为 **AI Coding Agent 协作开发**与手表主题作者打造。
+面向 **RE:哔哩终端（ReBiliClient）** 的官方插件开发 SDK，对应宿主仓库 [`zisekongling/BiliTerminal-RE`](https://github.com/zisekongling/BiliTerminal-RE) 的 `appearance_system_refactoring` 分支；**零第三方依赖**（仅需 Python 3.10+），专为 **AI Coding Agent 协作开发**与手表主题作者打造。
 
 ## 核心能力
 

@@ -1,6 +1,6 @@
 # `.rebtheme` Schema v1 精确协议规范
 
-> 对齐宿主仓库 `ReBiliClient` 的 `appearance_system_refactoring` 分支源码（`ThemeContract.kt`、`ThemePackageCodec.kt`、`ThemeValidator.kt`、`ThemeResolver.kt`、`ThemeAssetManager.kt`、`DeclarativeLayoutApplier.kt`）。
+> 对齐宿主仓库 [`zisekongling/BiliTerminal-RE`](https://github.com/zisekongling/BiliTerminal-RE) 的 `appearance_system_refactoring` 分支源码（本地工程目录名 `ReBiliClient`；`ThemeContract.kt`、`ThemePackageCodec.kt`、`ThemeValidator.kt`、`ThemeResolver.kt`、`ThemeAssetManager.kt`、`DeclarativeLayoutApplier.kt`）。
 
 ## 1. 容器格式与源码目录组织
 

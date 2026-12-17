@@ -1,7 +1,7 @@
 # AGENTS.md — RE:哔哩终端插件开发 SDK (`REBiliTerminal_sdk_tool`)
 
 本文件是面向 **AI Coding Agent**（Antigravity / Claude Code / Codex / Cursor 等）的权威操作手册。
-使用本 SDK 开发、修改或审查 RE:哔哩终端（`appearance_system_refactoring` 分支）插件时，请严格遵守以下约束。
+使用本 SDK 开发、修改或审查 RE:哔哩终端插件时，请严格遵守以下约束。宿主仓库是 [`zisekongling/BiliTerminal-RE`](https://github.com/zisekongling/BiliTerminal-RE) 的 `appearance_system_refactoring` 分支（本地工程目录常叫 `ReBiliClient`，不是另一个 GitHub 仓库）。
 
 ## 1. 语言与交互约定
 
