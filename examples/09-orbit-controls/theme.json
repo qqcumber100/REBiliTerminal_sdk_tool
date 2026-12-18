@@ -1,0 +1,67 @@
+{
+  "colors": {
+    "primary": "#15555F"
+  },
+  "layouts": {
+    "player.hud": "layouts/watch.json",
+    "menu.main": "layouts/menu.json"
+  },
+  "settings": [
+    {
+      "id": "top_shortcut",
+      "title": "顶部快捷键",
+      "type": "single_choice",
+      "options": [
+        "@player/speed",
+        "@player/quality",
+        "@player/danmaku",
+        "@player/volume_down",
+        "@player/volume_up",
+        "@player/loop"
+      ],
+      "default": "@player/speed"
+    },
+    {
+      "id": "lower_shortcut",
+      "title": "底部快捷键",
+      "type": "single_choice",
+      "options": [
+        "@player/speed",
+        "@player/quality",
+        "@player/danmaku",
+        "@player/volume_down",
+        "@player/volume_up",
+        "@player/loop"
+      ],
+      "default": "@player/danmaku"
+    },
+    {
+      "id": "speed_show",
+      "title": "倍速按钮可见",
+      "type": "switch",
+      "default": "true"
+    },
+    {
+      "id": "speed_order",
+      "title": "倍速排序（数值小的在前）",
+      "type": "number",
+      "min": 1,
+      "max": 30,
+      "default": 10
+    },
+    {
+      "id": "sound_show",
+      "title": "音量按钮可见",
+      "type": "switch",
+      "default": "true"
+    },
+    {
+      "id": "sound_order",
+      "title": "音量排序（数值小的在前）",
+      "type": "number",
+      "min": 1,
+      "max": 30,
+      "default": 20
+    }
+  ]
+}

@@ -40,10 +40,10 @@ class ScaffoldCliAndStudioTest(unittest.TestCase):
                 built = build_rebtheme(d, out_pkg)
                 self.assertTrue(built["ok"], f"模板 {tpl} 构建失败: {built}")
 
-    def test_all_eight_official_examples_build_and_validate(self) -> None:
+    def test_all_official_examples_build_and_validate(self) -> None:
         ex_dir = SDK_ROOT / "examples"
         dirs = sorted(p for p in ex_dir.iterdir() if p.is_dir())
-        self.assertEqual(len(dirs), 8)
+        self.assertEqual(len(dirs), 10)
         with tempfile.TemporaryDirectory() as tmp:
             for d in dirs:
                 out_pkg = Path(tmp) / f"{d.name}.rebtheme"

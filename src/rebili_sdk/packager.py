@@ -10,7 +10,7 @@ import zipfile
 
 from rebili_sdk.builtins_catalog import build_builtin_themes
 from rebili_sdk.compiler import compile_theme_directory
-from rebili_sdk.resolver import ThemeResolver
+from rebili_sdk.resolver import ResolvedAppearance, ThemeResolver
 from rebili_sdk.tokens import AppearanceScope, SCREEN_PRESETS, ScreenProfile
 from rebili_sdk.validator import ValidationReport, validate_manifest_and_theme, validate_rebtheme_zip
 
@@ -179,30 +179,38 @@ def diff_themes(
 ) -> dict[str, Any]:
     """对比两个主题（支持内置主题 ID 如 `builtin.scheme.bilibili_pink` 或本地目录/`.rebtheme`）的最终解析差异。"""
     builtins = build_builtin_themes()
-    extra: dict[str, dict[str, Any]] = {}
 
-    def _resolve_id(ref: str | Path) -> tuple[str | None, list[str]]:
-        s = str(ref)
-        if s in builtins:
-            return s, []
-        rep, _ = load_theme_source(ref)
-        if not rep.ok or rep.manifest is None or rep.theme is None:
-            return None, rep.errors
-        tid = rep.manifest["id"]
-        extra[tid] = {"manifest": rep.manifest, "theme": rep.theme}
-        return tid, []
+    def _load(ref: str | Path) -> tuple[dict[str, Any] | None, list[str]]:
+        builtin = builtins.get(str(ref))
+        if builtin is not None:
+            return builtin, []
+        report, _ = load_theme_source(ref)
+        if not report.ok or report.manifest is None or report.theme is None:
+            return None, report.errors
+        return {"manifest": report.manifest, "theme": report.theme}, []
 
-    id_a, err_a = _resolve_id(target_a)
-    id_b, err_b = _resolve_id(target_b)
-    if err_a or err_b or id_a is None or id_b is None:
+    entry_a, err_a = _load(target_a)
+    entry_b, err_b = _load(target_b)
+    if entry_a is None or entry_b is None:
         return {"ok": False, "errors": err_a + err_b}
 
-    resolver = ThemeResolver(extra_themes=extra)
     scope = AppearanceScope.page(page_id) if page_id else AppearanceScope.global_scope()
     screen = SCREEN_PRESETS.get(screen_preset, ScreenProfile())
 
-    res_a = resolver.resolve(active_theme_id=id_a, is_light_mode=is_light_mode, scope=scope, screen=screen)
-    res_b = resolver.resolve(active_theme_id=id_b, is_light_mode=is_light_mode, scope=scope, screen=screen)
+    def _resolve(entry: dict[str, Any], other: dict[str, Any]) -> ResolvedAppearance:
+        tid = entry["manifest"]["id"]
+        # 每边独立注册自己的版本，不能让另一份同 ID 的包或内置主题替代它。
+        extra = {tid: entry}
+        # 若两个不同 ID 的输入本就是父子，仍允许子主题显式继承传入的第三方父主题。
+        parent = entry["manifest"].get("extends")
+        if parent == other["manifest"]["id"] and parent != tid and parent not in builtins:
+            extra[parent] = other
+        return ThemeResolver(extra_themes=extra).resolve(
+            active_theme_id=tid, is_light_mode=is_light_mode, scope=scope, screen=screen
+        )
+
+    res_a = _resolve(entry_a, entry_b)
+    res_b = _resolve(entry_b, entry_a)
 
     flat_a = res_a.flat_values()
     flat_b = res_b.flat_values()
@@ -213,8 +221,8 @@ def diff_themes(
 
     return {
         "ok": True,
-        "baseThemeId": id_a,
-        "targetThemeId": id_b,
+        "baseThemeId": entry_a["manifest"]["id"],
+        "targetThemeId": entry_b["manifest"]["id"],
         "scope": scope.stable_key,
         "isLightMode": is_light_mode,
         "screenPreset": screen_preset,

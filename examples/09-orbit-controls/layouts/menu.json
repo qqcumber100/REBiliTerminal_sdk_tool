@@ -1,0 +1,49 @@
+{
+  "dslVersion": 2,
+  "target": "menu.main",
+  "root": {
+    "type": "column",
+    "width": "match",
+    "height": "match",
+    "children": [
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "104dp",
+        "startDeg": 270,
+        "sweepDeg": 180,
+        "radiusFraction": 0.9,
+        "children": [
+          {
+            "type": "button",
+            "text": "历史",
+            "action": "@action/open_history",
+            "width": "42dp",
+            "height": "25dp"
+          },
+          {
+            "type": "button",
+            "text": "设置",
+            "action": "@action/open_settings",
+            "width": "42dp",
+            "height": "25dp"
+          },
+          {
+            "type": "button",
+            "text": "搜索",
+            "action": "@action/open_search",
+            "width": "42dp",
+            "height": "25dp"
+          }
+        ]
+      },
+      {
+        "type": "slot",
+        "slot": "menu_items",
+        "width": "match",
+        "height": "0dp",
+        "weight": 1
+      }
+    ]
+  }
+}

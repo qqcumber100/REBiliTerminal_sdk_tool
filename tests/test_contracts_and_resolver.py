@@ -17,7 +17,13 @@ class ContractsAndResolverTest(unittest.TestCase):
         self.assertEqual(len(HOST_PAGES), 16)
         self.assertEqual(len(HOST_COMPONENTS), 6)
         self.assertEqual(len(HOST_ACTIONS), 8)
-        self.assertEqual(len(snap["capabilities"]), 12)
+        expected_capabilities = {
+            "colors.semantic", "typography.scale", "shapes.radius", "shapes.stroke", "effects.glass",
+            "effects.ambient_glow", "effects.background_scrim", "layout.template", "layout.dsl_v2",
+            "motion.transition", "settings.declarative", "scope.page", "scope.component",
+        }
+        self.assertTrue(expected_capabilities.issubset(snap["capabilities"]))
+        self.assertIn(".svg", snap["limits"]["assetAllowedExtensions"]["assets/icons/"])
         self.assertEqual(len(snap["settingBindTargets"]), 20)
         self.assertTrue(HOST_PAGES["player.main"].force_dark)
         self.assertTrue(HOST_PAGES["disguise.calculator"].isolated_theme)

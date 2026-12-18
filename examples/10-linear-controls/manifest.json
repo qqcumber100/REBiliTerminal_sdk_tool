@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "org.example.linear_controls",
+  "name": "文字控制器",
+  "author": "REBili SDK examples",
+  "version": "1.0.0",
+  "requires": [
+    "layout.dsl_v2",
+    "player.hud_v1"
+  ],
+  "supportedScopes": [
+    "page"
+  ]
+}
