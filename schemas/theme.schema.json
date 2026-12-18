@@ -145,12 +145,22 @@
       "description": "亮色模式专属令牌覆写（省略时沿用顶层暗色令牌）。",
       "$ref": "#/$defs/tokenBlock"
     },
-    "icons": {
+    "layouts": {
       "type": "object",
-      "description": "包内图标映射（key -> assets/icons/*.png|webp）。",
+      "description": "将布局目标映射到 ZIP 中实际存在的 Layout DSL JSON 文件。",
+      "propertyNames": { "minLength": 1, "not": { "enum": ["disguise.calculator", "disguise.bluetooth"] } },
       "additionalProperties": {
         "type": "string",
-        "pattern": "^assets/icons/.+\\.(png|webp)$"
+        "pattern": "^layouts/(?:[^/\\\\:]+/)*[^/\\\\:]+\\.json$",
+        "not": { "pattern": "\\.\\.|(^|/)\\.(/|$)" }
+      }
+    },
+    "icons": {
+      "type": "object",
+      "description": "包内图标映射（key -> assets/icons/*.png|webp|svg）。",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^assets/icons/.+\\.(png|webp|svg)$"
       }
     },
     "pages": {

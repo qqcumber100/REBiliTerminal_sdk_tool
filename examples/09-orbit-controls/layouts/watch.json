@@ -1,0 +1,224 @@
+{
+  "dslVersion": 2,
+  "target": "player.hud",
+  "root": {
+    "type": "stack",
+    "width": "match",
+    "height": "match",
+    "paddingTopDp": 32,
+    "children": [
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": -66,
+        "sweepDeg": 132,
+        "radiusFraction": 0.9,
+        "children": [
+          {
+            "type": "button",
+            "text": "返",
+            "action": "@player/back",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14
+          },
+          {
+            "type": "button",
+            "text": "+",
+            "action": "@player/speed",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14,
+            "actionSetting": "top_shortcut",
+            "bind": "player.actionLabel"
+          },
+          {
+            "type": "button",
+            "text": "锁",
+            "action": "@player/lock",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14
+          }
+        ]
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 236,
+        "sweepDeg": -112,
+        "radiusFraction": 0.9,
+        "children": [
+          {
+            "type": "button",
+            "text": "+",
+            "action": "@player/danmaku",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14,
+            "actionSetting": "lower_shortcut",
+            "bind": "player.actionLabel"
+          },
+          {
+            "type": "button",
+            "text": "−",
+            "action": "@player/seek_back",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14
+          },
+          {
+            "type": "button",
+            "text": "播",
+            "action": "@player/toggle",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14,
+            "bind": "player.playLabel",
+            "gesture": "dialSeek"
+          },
+          {
+            "type": "button",
+            "text": "＋",
+            "action": "@player/seek_forward",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14
+          },
+          {
+            "type": "button",
+            "text": "更多",
+            "action": "@player/more",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14
+          }
+        ]
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": -80,
+        "sweepDeg": 160,
+        "radiusFraction": 0.54,
+        "children": [
+          {
+            "type": "button",
+            "text": "速",
+            "action": "@player/speed",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14,
+            "visibleSetting": "speed_show",
+            "orderSetting": "speed_order"
+          },
+          {
+            "type": "button",
+            "text": "音＋",
+            "action": "@player/volume_up",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14,
+            "visibleSetting": "sound_show",
+            "orderSetting": "sound_order"
+          }
+        ],
+        "visibleWhen": "expanded"
+      },
+      {
+        "type": "row",
+        "layoutGravity": "center",
+        "gravity": "center",
+        "marginTopDp": 40,
+        "visibleWhen": "collapsed",
+        "children": [
+          {
+            "type": "button",
+            "text": "速",
+            "action": "@player/speed",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14,
+            "visibleSetting": "speed_show",
+            "orderSetting": "speed_order"
+          },
+          {
+            "type": "button",
+            "text": "音＋",
+            "action": "@player/volume_up",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14,
+            "visibleSetting": "sound_show",
+            "orderSetting": "sound_order"
+          }
+        ]
+      },
+      {
+        "type": "column",
+        "width": "100dp",
+        "layoutGravity": "center",
+        "gravity": "center",
+        "children": [
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "text",
+                "bind": "player.clock",
+                "textColor": "#FFFFFF"
+              },
+              {
+                "type": "text",
+                "bind": "player.battery",
+                "textColor": "#FFFFFF"
+              }
+            ],
+            "gapDp": 5
+          },
+          {
+            "type": "seek",
+            "width": "match",
+            "height": "24dp"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "text",
+                "bind": "player.elapsed",
+                "textColor": "#FFFFFF"
+              },
+              {
+                "type": "text",
+                "text": "/",
+                "textColor": "#FFFFFF"
+              },
+              {
+                "type": "text",
+                "bind": "player.duration",
+                "textColor": "#FFFFFF"
+              }
+            ],
+            "gapDp": 2
+          }
+        ]
+      }
+    ]
+  }
+}

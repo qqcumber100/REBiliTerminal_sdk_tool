@@ -12,10 +12,11 @@
 example.rebtheme (ZIP)
 ├── manifest.json            # 必填：身份、版本、继承、能力声明与作用域
 ├── theme.json               # 必填：编译后的完整设计令牌、明暗、页面、规则、设置与图标映射
+├── layouts/**/*.json        # 可选：theme.layouts 显式引用的布局，不与 theme.json 合并
 ├── assets/
 │   ├── fonts/*.ttf|otf|ttc  # 可选：显式授权并随包分发的字体（≤ 8 MiB）
 │   ├── backgrounds/*        # 可选：静态背景图 PNG/JPG/WebP（≤ 4 MiB，≤ 2048×2048）
-│   └── icons/*.png|webp     # 可选：静态图标 PNG/WebP（≤ 512 KiB，建议 ≤ 128×128）
+│   └── icons/*.png|webp|svg # 可选：PNG/WebP ≤ 512 KiB；静态 SVG ≤ 128 KiB
 └── preview/                 # 可选：预览图
 ```
 
@@ -30,6 +31,28 @@ example.rebtheme (ZIP)
 - `rules.json` / `rules/*.json` → `theme.rules`
 - `settings.json` / `settings/*.json` → `theme.settings`
 - `icons.json` → `theme.icons`
+
+### 1.3 把布局随包交给宿主
+
+在 `theme.json` 声明目标与相对路径，例如：
+
+```json
+{"layouts": {"item.video_card": "layouts/video_card.json"}}
+```
+
+`layouts/video_card.json` 的最小示例：
+
+```json
+{"dslVersion": 2, "root": {"type": "text", "bind": "video.title"}}
+```
+
+如主题必须依赖此功能，在 `manifest.requires` 加上 `layout.dsl_v2`。
+`theme build` 原样写入显式引用的布局；如果只把文件放进 `layouts/` 而不声明，不会自动覆盖页面。
+`theme validate` 对源码目录和产物检查相同的映射、节点类型、宿主动作、插槽 ID 与 SVG 引用。
+引用的文件缺失、不可读取或不受支持时返回错误，而不是生成一个在设备上无法导入的包。
+每包最多声明 256 个布局目标；每个布局 ≤ 256 KiB、树深 ≤ 12、总节点 ≤ 80、直接子节点 ≤ 32；仅允许相对路径与纯数据。
+`svgAsset` 须指向包内 `assets/icons/*.svg`；支持宿主的静态 path、circle、ellipse、rect、line、polygon、polyline，
+不支持外链、脚本、CSS 或其他 SVG 元素。SDK 校验通过不等于在每种手表上实测过外观。
 
 ## 2. 六种显式值语义与七层合并优先级
 
@@ -61,3 +84,9 @@ example.rebtheme (ZIP)
 - **ZIP 防护**：条目数 ≤ `256`；单文件解压 ≤ `4 MiB`；总解压 ≤ `16 MiB`；压缩比 ≤ `50×`；JSON 深度 ≤ `16`；拒绝绝对路径、反斜杠、`..` 路径穿越与重复条目。
 - **资产魔数**：字体必须符合 TrueType/OpenType/TTC 魔数，图片必须符合 PNG/JPEG/WebP 魔数且分辨率 ≤ `2048×2048`。
 - **隐私脱敏**：严禁包含 `SESSDATA`、`bili_jct`、`DedeUserID`、`/storage/emulated/`、`/data/user/`、`C:\Users\`。
+
+开发本 SDK 时，可离线以已检出的宿主官方样例交叉验证（含 09 的布局；不会修改宿主检出）：
+
+```sh
+REBILI_HOST_CHECKOUT=/path/to/BiliTerminal-RE PYTHONPATH=src python -m unittest discover -s tests
+```

@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import struct
 from typing import Any
+import xml.etree.ElementTree as ET
 import zipfile
 
 from rebili_sdk.builtins_catalog import build_builtin_themes
@@ -37,6 +38,7 @@ from rebili_sdk.contracts import (
     MAX_INHERITANCE_DEPTH,
     MAX_JSON_DEPTH,
     MAX_SINGLE_FILE_BYTES,
+    MAX_SVG_BYTES,
     MAX_TOTAL_UNCOMPRESSED_BYTES,
     MAX_ZIP_ENTRIES,
     PERMANENTLY_PROTECTED_COMPONENT_IDS,
@@ -53,6 +55,7 @@ from rebili_sdk.contracts import (
     TOKEN_NUMERIC_RANGES,
     is_action_allowed_on_page,
 )
+from rebili_sdk.layouts import validate_layouts
 from rebili_sdk.tokens import contrast_ratio
 
 
@@ -155,11 +158,47 @@ def probe_image_dimensions(data: bytes) -> tuple[int, int] | None:
     return None
 
 
+def _validate_svg(path: str, data: bytes, errors: list[str]) -> None:
+    """仅允许宿主 MiniSvgParser 可消费的静态、本地 SVG；解析前先拒绝 DTD 等内容。"""
+    if len(data) > MAX_SVG_BYTES:
+        errors.append(f"{path}: SVG 超过 {MAX_SVG_BYTES} 字节")
+        return
+    try:
+        text = data.decode("utf-8")
+        lower = text.lower()
+        if any(token in lower for token in (
+            "<!doctype", "<!entity", "<script", "<foreignobject", "javascript:", "<?xml-stylesheet",
+        )) or any(token in text for token in SENSITIVE_TOKENS):
+            raise ValueError("不是安全的静态 SVG")
+        root = ET.fromstring(text)
+        svg_ns = "{http://www.w3.org/2000/svg}"
+        if root.tag not in ("svg", f"{svg_ns}svg") or "<svg" not in lower:
+            raise ValueError("根节点必须是 svg")
+        shapes = {"path", "circle", "ellipse", "rect", "line", "polygon", "polyline"}
+        count = 0
+        for node in root.iter():
+            tag = node.tag.removeprefix(svg_ns)
+            if tag in shapes:
+                count += 1
+            elif tag not in {"svg", "g", "title", "desc"}:
+                raise ValueError(f"不支持的 SVG 元素 {tag}")
+            for key, val in node.attrib.items():
+                attr = key.rsplit("}", 1)[-1].lower()
+                if attr.startswith("on") or attr in ("href", "style", "base") or "url(" in val.lower():
+                    raise ValueError("不支持 SVG 外部资源、事件或样式引用")
+        if count > 256:
+            raise ValueError("SVG 图元超过宿主上限 256")
+    except (ValueError, ET.ParseError) as exc:
+        errors.append(f"{path}: SVG 无效 ({exc})")
+
+
 def validate_asset_bytes(rel_path: str, data: bytes, errors: list[str], warnings: list[str]) -> None:
     """按宿主 `ThemeAssetManager.kt` 规则校验包内字体/背景/图标文件。"""
     norm = rel_path.replace("\\", "/").lstrip("/")
     matched_prefix = next((p for p in ASSET_LIMITS_BYTES if norm.startswith(p)), None)
     if matched_prefix is None:
+        if norm.lower().endswith(".svg"):
+            _validate_svg(norm, data, errors)
         return
 
     lower = norm.lower()
@@ -173,7 +212,9 @@ def validate_asset_bytes(rel_path: str, data: bytes, errors: list[str], warnings
         errors.append(f"{norm}: 资产体积超限（{len(data)} bytes > {limit} bytes）")
         return
 
-    if matched_prefix == "assets/fonts/":
+    if matched_prefix == "assets/icons/" and lower.endswith(".svg"):
+        _validate_svg(norm, data, errors)
+    elif matched_prefix == "assets/fonts/":
         if not has_valid_font_magic(data):
             errors.append(f"{norm}: 字体文件头魔数非法（必须为真实 TTF/OTF/TTC）")
     else:
@@ -443,6 +484,12 @@ def validate_manifest_and_theme(
     if asset_files:
         for rel_path, data in sorted(asset_files.items()):
             validate_asset_bytes(rel_path, data, errors, warnings)
+
+    validate_layouts(
+        theme.get("layouts", {}), asset_files, errors,
+        capabilities=[c for c in requires if isinstance(c, str)] if isinstance(requires, list) else [],
+        settings=theme.get("settings", []) if isinstance(theme.get("settings", []), list) else [],
+    )
 
     # 3. 令牌校验（dark + light）
     _validate_tokens_block(theme, "", errors, warnings, asset_paths=asset_paths)

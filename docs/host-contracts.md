@@ -34,9 +34,9 @@
 | `segmented_bar` | 否 | `primaryColor`, `textPrimaryColor`, `textSecondaryColor` |
 | `dialog` | 否 | `surfaceColor`, `onSurfaceColor`, `errorColor`, `dialogRadiusDp` |
 
-## 3. 12 项已知宿主能力（`requires` / `optional`）
+## 3. 已知宿主能力（`requires` / `optional`）
 
-`colors.semantic`、`typography.scale`、`shapes.radius`、`shapes.stroke`、`effects.glass`、`effects.ambient_glow`、`effects.background_scrim`、`layout.template`、`motion.transition`、`settings.declarative`、`scope.page`、`scope.component`。
+`colors.semantic`、`typography.scale`、`shapes.radius`、`shapes.stroke`、`effects.glass`、`effects.ambient_glow`、`effects.background_scrim`、`layout.template`、`layout.dsl_v2`、`motion.transition`、`settings.declarative`、`scope.page`、`scope.component`。
 
 ## 4. 20 个实时生效的主题专属设置 `bindTarget`
 

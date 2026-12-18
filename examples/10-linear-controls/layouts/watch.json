@@ -1,0 +1,100 @@
+{
+  "dslVersion": 2,
+  "target": "player.hud",
+  "root": {
+    "type": "column",
+    "width": "match",
+    "height": "match",
+    "paddingDp": 14,
+    "paddingTopDp": 38,
+    "gravity": "center",
+    "children": [
+      {
+        "type": "text",
+        "bind": "player.title",
+        "textColor": "#FFFFFF",
+        "singleLine": true
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "text",
+            "bind": "player.elapsed",
+            "textColor": "#FFFFFF"
+          },
+          {
+            "type": "text",
+            "bind": "player.remaining",
+            "textColor": "#FFFFFF"
+          }
+        ],
+        "gapDp": 8
+      },
+      {
+        "type": "seek",
+        "width": "match",
+        "height": "32dp"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "button",
+            "text": "返回",
+            "action": "@player/back",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14
+          },
+          {
+            "type": "button",
+            "text": "播放",
+            "action": "@player/toggle",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14,
+            "bind": "player.playLabel"
+          },
+          {
+            "type": "button",
+            "text": "选项",
+            "action": "@player/more",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14
+          }
+        ],
+        "gapDp": 2
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "button",
+            "text": "快退",
+            "action": "@player/seek_back",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14
+          },
+          {
+            "type": "button",
+            "text": "快进",
+            "action": "@player/seek_forward",
+            "width": "34dp",
+            "height": "28dp",
+            "textSizeSp": 10,
+            "radiusDp": 14
+          }
+        ],
+        "visibleWhen": "expanded",
+        "gapDp": 4
+      }
+    ]
+  }
+}

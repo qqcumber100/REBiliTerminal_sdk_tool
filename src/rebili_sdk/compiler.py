@@ -11,7 +11,11 @@ import json
 from pathlib import Path
 from typing import Any
 
-from rebili_sdk.contracts import FORBIDDEN_EXTENSIONS, MAX_JSON_DEPTH
+from rebili_sdk.contracts import (
+    FORBIDDEN_EXTENSIONS, MAX_JSON_DEPTH, MAX_SINGLE_FILE_BYTES,
+    MAX_TOTAL_UNCOMPRESSED_BYTES, MAX_ZIP_ENTRIES,
+)
+from rebili_sdk.layouts import collect_layout_files
 
 
 @dataclass
@@ -98,6 +102,7 @@ def compile_theme_directory(source_dir: str | Path) -> CompileResult:
       - `assets/backgrounds/**`
       - `assets/icons/**`
       - `preview/**`
+    - 仅收集 `theme.layouts` 声明的 `layouts/**/*.json` 原文件，不合入设计令牌。
     """
     src = Path(source_dir)
     if not src.is_dir():
@@ -299,6 +304,9 @@ def compile_theme_directory(source_dir: str | Path) -> CompileResult:
     if not has_any_theme_source:
         errors.append("缺少必填文件 theme.json（或等效分拆目录 colors/、pages/、components/）")
 
+    asset_files.update(collect_layout_files(src, theme.get("layouts", {}), errors))
+    total_bytes = sum(map(len, asset_files.values()))
+
     # 7. 收集静态资产文件（忽略开发辅助文件如 AGENTS.md / README.md / .vscode/）
     allowed_asset_roots = ("assets/fonts/", "assets/backgrounds/", "assets/icons/", "preview/")
     ignored_top_names = {"AGENTS.md", "README.md", ".gitignore", ".vscode", ".git", ".agents"}
@@ -313,13 +321,36 @@ def compile_theme_directory(source_dir: str | Path) -> CompileResult:
         if ext in FORBIDDEN_EXTENSIONS:
             errors.append(f"源码目录包含禁止打包的可执行/脚本文件: {rel}")
             continue
-        if rel.startswith(allowed_asset_roots):
-            asset_files[rel] = file.read_bytes()
-        elif rel.startswith("assets/"):
+        if rel.startswith("layouts/"):
+            if rel not in asset_files:
+                warnings.append(f"{rel}: 不在打包布局清单中，已跳过（由 theme.layouts 显式引用）")
+            continue
+        if not rel.startswith(allowed_asset_roots):
+            if not rel.startswith("assets/"):
+                continue
             warnings.append(
                 f"资产文件 `{rel}` 不在白名单目录（assets/fonts|backgrounds|icons）内，宿主解包时会跳过"
             )
-            asset_files[rel] = file.read_bytes()
+        if file.is_symlink() or not file.resolve().is_relative_to(src.resolve()):
+            errors.append(f"{rel}: 拒绝打包链接资源")
+            continue
+        if len(asset_files) + 3 > MAX_ZIP_ENTRIES:
+            errors.append("文件数量超过 ZIP 条目上限")
+            break
+        try:
+            with file.open("rb") as stream:
+                data = stream.read(MAX_SINGLE_FILE_BYTES + 1)
+        except OSError as exc:
+            errors.append(f"{rel}: 无法读取资源 ({exc})")
+            continue
+        if len(data) > MAX_SINGLE_FILE_BYTES:
+            errors.append(f"{rel}: 单文件体积超过上限")
+            continue
+        total_bytes += len(data)
+        if total_bytes > MAX_TOTAL_UNCOMPRESSED_BYTES:
+            errors.append("资源总体积超过 ZIP 解包上限")
+            break
+        asset_files[rel] = data
 
     return CompileResult(
         ok=(len(errors) == 0),

@@ -1,0 +1,9 @@
+{
+  "colors": {
+    "primary": "#704059"
+  },
+  "layouts": {
+    "player.hud": "layouts/watch.json"
+  },
+  "settings": []
+}

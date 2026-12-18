@@ -64,8 +64,18 @@ rebili-sdk theme push dist/ocean.rebtheme --json
 | [`docs/rebtheme-protocol-v1.md`](docs/rebtheme-protocol-v1.md) | `.rebtheme` Schema v1 精确协议规范（严格对齐宿主源码） |
 | [`docs/host-contracts.md`](docs/host-contracts.md) | 宿主 16 页面 / 6 组件 / 8 动作 / 2 插槽 / 12 能力 / 20 `bindTarget` 参考 |
 | [`docs/plugin-architecture-roadmap.md`](docs/plugin-architecture-roadmap.md) | 主题插件、通用扩展与播放源插件演进边界 |
-| [`examples/`](examples/) | 官方 8 套覆盖全部特性的参考源码工程（含 7 套官方样本 + 1 套多文件模块化完整工程） |
+| [`examples/`](examples/) | 10 套参考工程（含多文件主题、两种独立播放器 HUD 与普通环形菜单） |
 | [`schemas/`](schemas/) | `manifest.schema.json` 与 `theme.schema.json`（Draft 2020-12） |
+
+### 让插件作者自行编写播放器控制层
+
+[HUD 协议与安全边界](docs/player-hud-v1.md)。对比 [轨道布局 + 普通页面环形菜单](examples/09-orbit-controls/) 与 [文字行播放器](examples/10-linear-controls/)：主题 ID、布局树、配色和操作区都来自各自的包；播放、定位、锁定仍由终端执行。
+
+```sh
+rebili-sdk theme validate examples/09-orbit-controls --json
+rebili-sdk theme build examples/09-orbit-controls orbit.rebtheme --json
+rebili-sdk theme build examples/10-linear-controls linear.rebtheme --json
+```
 
 ## 单元测试
 

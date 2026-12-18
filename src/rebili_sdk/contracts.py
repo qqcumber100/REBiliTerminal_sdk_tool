@@ -2,7 +2,7 @@
 
 所有字段与约束均源自宿主 Kotlin 实现：
 - `HostExtensionContracts.kt`（16 个页面、6 个组件、8 个操作、2 个 ExtensionSlot）
-- `ThemeValidator.kt`（安全上限、禁用扩展名、敏感特征、12 项已知宿主能力）
+- `ThemeValidator.kt`（安全上限、禁用扩展名、敏感特征、宿主能力）
 - `ThemeSettingsStore.kt`（8 种设置类型与 20 个 bindTarget 白名单）
 - `ThemeAssetManager.kt`（字体/背景/图标目录、扩展名、大小与魔数约束）
 - `DeclarativeLayoutApplier.kt`（永久受保护组件 ID 与组件映射）
@@ -22,6 +22,7 @@ MAX_TOTAL_UNCOMPRESSED_BYTES = 16 * 1024 * 1024
 MAX_COMPRESSION_RATIO = 50.0
 MAX_JSON_DEPTH = 16
 MAX_IMAGE_PIXEL_EDGE = 2048
+MAX_SVG_BYTES = 128 * 1024
 
 # 资产解包安全上限（对齐 ThemeAssetManager.kt）
 ASSET_LIMITS_BYTES: dict[str, int] = {
@@ -33,7 +34,7 @@ ASSET_LIMITS_BYTES: dict[str, int] = {
 ASSET_ALLOWED_EXTENSIONS: dict[str, tuple[str, ...]] = {
     "assets/fonts/": (".ttf", ".otf", ".ttc"),
     "assets/backgrounds/": (".png", ".jpg", ".jpeg", ".webp"),
-    "assets/icons/": (".png", ".webp"),
+    "assets/icons/": (".png", ".webp", ".svg"),
 }
 
 FORBIDDEN_EXTENSIONS: frozenset[str] = frozenset({
@@ -81,6 +82,8 @@ KNOWN_HOST_CAPABILITIES: tuple[str, ...] = (
     "effects.ambient_glow",
     "effects.background_scrim",
     "layout.template",
+    "layout.dsl_v2",
+    "player.hud_v1",
     "motion.transition",
     "settings.declarative",
     "scope.page",
@@ -478,7 +481,10 @@ def is_action_allowed_on_page(page_id: str, action_id: str) -> bool:
 
 def export_contracts_snapshot() -> dict[str, Any]:
     """导出完整宿主契约字典，供 `rebili-sdk contracts --json` 与 AI Agent 直接读取。"""
+    from rebili_sdk.player_hud import HUD_ACTIONS, HUD_TEXT, HUD_CAPABILITY, HUD_TARGET
     return {
+        "playerHud": {"target": HUD_TARGET, "requires": HUD_CAPABILITY, "actions": sorted(HUD_ACTIONS),
+                      "textBinds": sorted(HUD_TEXT), "shapes": ["round"], "layouts": ["radial", "seek"]},
         "schemaVersion": SUPPORTED_SCHEMA_VERSION,
         "hostProtocolBranch": "appearance_system_refactoring",
         "limits": {
@@ -489,6 +495,7 @@ def export_contracts_snapshot() -> dict[str, Any]:
             "maxCompressionRatio": MAX_COMPRESSION_RATIO,
             "maxJsonDepth": MAX_JSON_DEPTH,
             "maxImagePixelEdge": MAX_IMAGE_PIXEL_EDGE,
+            "maxSvgBytes": MAX_SVG_BYTES,
             "assetLimitsBytes": ASSET_LIMITS_BYTES,
             "assetAllowedExtensions": {k: list(v) for k, v in ASSET_ALLOWED_EXTENSIONS.items()},
         },
