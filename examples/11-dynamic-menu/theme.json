@@ -1,0 +1,8 @@
+{
+  "colors": {
+    "primary": "#294770"
+  },
+  "layouts": {
+    "menu.surface": "layouts/navigation.json"
+  }
+}
