@@ -104,7 +104,10 @@ class AuthorPreviewTest(unittest.TestCase):
         self.assertIn(("static-fallback", "missing-optional"), {(r["result"], r["code"]) for r in p["diagnostics"]})
         self.assertIn("A &amp; B &lt;demo&gt;", self.html.read_text())
         self.assertNotIn("A & B <demo>", self.html.read_text())
-        path = self.profile(lambda inv: inv["pages"].pop("article.detail"))
+        def without_article(inv):
+            inv["pages"].pop("article.detail")
+            inv["surfaces"] = {k: v for k, v in inv["surfaces"].items() if v["page"] != "article.detail"}
+        path = self.profile(without_article)
         self.assertEqual(self.preview(source, "--host-inventory", path)[1]["importDecision"], "reject")
 
     def test_invalid_profile_and_nonpublic_page_do_not_write_report(self):
