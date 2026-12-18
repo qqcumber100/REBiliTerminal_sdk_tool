@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "org.example.satellite_menu",
+  "name": "卫星菜单",
+  "author": "REBili SDK examples",
+  "version": "1.0.0",
+  "requires": [
+    "layout.dsl_v2",
+    "menu.surface_v1"
+  ],
+  "supportedScopes": [
+    "page"
+  ]
+}
