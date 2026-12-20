@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/zisekongling/REBiliTerminal_sdk_tool/main/schemas/native-modules.schema.json",
+  "title": "Versioned native presentation modules",
+  "type": "object",
+  "maxProperties": 16,
+  "propertyNames": {
+    "maxLength": 96,
+    "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+_v[1-9][0-9]{0,2}$"
+  },
+  "properties": {
+    "player.controls_v2": {
+      "type": "object",
+      "properties": {
+        "buttonAngles": {
+          "type": "object",
+          "maxProperties": 24,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 360
+          }
+        },
+        "radiusPermille": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900
+        },
+        "moreArc": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+            },
+            "slotAngles": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "uniqueItems": true,
+              "items": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "slotAngles"
+          ]
+        },
+        "playHold": {
+          "enum": [
+            "inherit",
+            "sleep_timer",
+            "velocity_seek"
+          ]
+        },
+        "dial": {
+          "type": "object",
+          "properties": {
+            "slowSecondsPerTurn": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 300
+            },
+            "fastSecondsPerTurn": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 1800
+            },
+            "slowDegPerSec": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 300
+            },
+            "fastDegPerSec": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 1800
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "required": [
+          "dial"
+        ]
+      },
+      "then": {
+        "properties": {
+          "playHold": {
+            "const": "velocity_seek"
+          }
+        },
+        "required": [
+          "playHold"
+        ]
+      }
+    },
+    "menu.wheel_v2": {
+      "type": "object",
+      "properties": {
+        "paging": {
+          "enum": [
+            "fixedPolesCyclic",
+            "adaptive"
+          ]
+        },
+        "centerPreview": {
+          "enum": [
+            "label",
+            "page"
+          ]
+        },
+        "innerRadiusFraction": {
+          "type": "number",
+          "minimum": 0.15,
+          "maximum": 0.65
+        },
+        "outerRadiusFraction": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1
+        },
+        "sectorGapDeg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 12
+        }
+      },
+      "additionalProperties": false
+    },
+    "navigation.quick_panel_v1": {
+      "type": "object",
+      "properties": {
+        "enabledSetting": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+        },
+        "corner": {
+          "enum": [
+            "upperRight",
+            "lowerRight",
+            "both"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "@shortcut/menu",
+              "@shortcut/favorites",
+              "@shortcut/watch_later",
+              "@shortcut/history"
+            ]
+          }
+        },
+        "distanceDp": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 64
+        },
+        "safeInsetDp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "slotStepDeg": {
+          "type": "integer",
+          "minimum": 14,
+          "maximum": 30
+        },
+        "labels": {
+          "type": "boolean"
+        },
+        "labelSizeSp": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 20
+        },
+        "edgeFade": {
+          "type": "boolean"
+        },
+        "crownScroll": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "enabledSetting"
+      ]
+    },
+    "message.presentation_v2": {
+      "type": "object",
+      "properties": {
+        "bubbleRadiusDp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "bubbleInsetDp": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 16
+        },
+        "rowGapDp": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "toolColumns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "ordinaryDialog": {
+          "type": "object",
+          "properties": {
+            "panelRadiusDp": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 28
+            },
+            "rowGapDp": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "rowMinHeightDp": {
+              "type": "integer",
+              "minimum": 48,
+              "maximum": 64
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    }
+  },
+  "additionalProperties": {
+    "type": "object"
+  },
+  "$comment": "The build also verifies manifest gates, settings references, actual layout targets, angle spacing, and gain relationships."
+}

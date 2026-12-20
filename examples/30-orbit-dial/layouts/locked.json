@@ -1,0 +1,9 @@
+{
+  "dslVersion": 2,
+  "target": "player.controls.locked",
+  "root": {
+    "type": "text",
+    "text": "已锁定",
+    "bind": "player.clock"
+  }
+}

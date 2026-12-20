@@ -43,7 +43,7 @@ class ScaffoldCliAndStudioTest(unittest.TestCase):
     def test_all_official_examples_build_and_validate(self) -> None:
         ex_dir = SDK_ROOT / "examples"
         dirs = sorted(p for p in ex_dir.iterdir() if p.is_dir())
-        self.assertEqual(len(dirs), 11)
+        self.assertEqual(len(dirs), 13)
         with tempfile.TemporaryDirectory() as tmp:
             for d in dirs:
                 out_pkg = Path(tmp) / f"{d.name}.rebtheme"
@@ -54,7 +54,7 @@ class ScaffoldCliAndStudioTest(unittest.TestCase):
         code, out = _run_cli(["contracts", "--json"])
         self.assertEqual(code, 0)
         contracts = json.loads(out)
-        self.assertEqual(len(contracts["pages"]), 16)
+        self.assertEqual(len(contracts["pages"]), 34)
 
         code, out = _run_cli(["plugin", "list", "--json"])
         self.assertEqual(code, 0)

@@ -1,0 +1,75 @@
+{
+  "dslVersion": 2,
+  "target": "player.controls.more",
+  "root": {
+    "type": "stack",
+    "height": "match",
+    "width": "match",
+    "children": [
+      {
+        "type": "radial",
+        "id": "arc",
+        "children": [
+          {
+            "type": "button",
+            "text": "倍速",
+            "action": "@player/speed"
+          },
+          {
+            "type": "button",
+            "text": "弹幕",
+            "action": "@player/danmaku"
+          },
+          {
+            "type": "button",
+            "text": "画质",
+            "action": "@player/quality"
+          },
+          {
+            "type": "button",
+            "text": "定向",
+            "action": "@player/rotate"
+          },
+          {
+            "type": "button",
+            "text": "字幕",
+            "action": "@player/subtitles"
+          },
+          {
+            "type": "button",
+            "text": "循环",
+            "action": "@player/loop"
+          }
+        ],
+        "width": "match",
+        "height": "match"
+      },
+      {
+        "type": "row",
+        "layoutGravity": "center",
+        "gravity": "center",
+        "width": "wrap",
+        "height": "wrap",
+        "children": [
+          {
+            "type": "button",
+            "id": "exit",
+            "text": "返回",
+            "action": "@player/back",
+            "width": "wrap",
+            "height": "32dp"
+          },
+          {
+            "type": "button",
+            "id": "toggle",
+            "text": "播放",
+            "action": "@player/toggle",
+            "width": "wrap",
+            "height": "32dp",
+            "bind": "player.playLabel"
+          }
+        ]
+      }
+    ]
+  }
+}

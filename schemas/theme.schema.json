@@ -141,6 +141,7 @@
   },
   "allOf": [{ "$ref": "#/$defs/tokenBlock" }],
   "properties": {
+    "nativeModules": { "$ref": "native-modules.schema.json" },
     "light": {
       "description": "亮色模式专属令牌覆写（省略时沿用顶层暗色令牌）。",
       "$ref": "#/$defs/tokenBlock"
@@ -167,22 +168,7 @@
       "type": "object",
       "description": "按宿主稳定 pageId 声明单页局部覆写与声明式布局（禁止覆盖伪装页）。",
       "propertyNames": {
-        "enum": [
-          "home.recommend",
-          "video.detail",
-          "downloads.list",
-          "settings.appearance",
-          "menu.main",
-          "user.history",
-          "favorite.videos",
-          "message.center",
-          "search.main",
-          "dynamic.feed",
-          "reply.detail",
-          "user.profile",
-          "user.myspace",
-          "player.main"
-        ]
+        "enum": ["article.detail", "downloads.list", "dynamic.detail", "dynamic.feed", "favorite.folders", "favorite.videos", "home.bangumi", "home.follow", "home.hotsearch", "home.live", "home.popular", "home.precious", "home.ranking", "home.recommend", "home.timeline", "home.watch_later", "live.detail", "menu.main", "message.center", "message.private", "page.default", "page.primary", "page.secondary", "player.main", "reply.detail", "search.main", "settings.appearance", "settings.main", "user.history", "user.myspace", "user.profile", "video.detail"]
       },
       "additionalProperties": {
         "allOf": [

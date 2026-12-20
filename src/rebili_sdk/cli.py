@@ -80,6 +80,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--force", action="store_true", help="允许覆盖非空目录")
     p_init.add_argument("--json", action="store_true", dest="as_json")
 
+    p_native = tsub.add_parser("native-plan", help="离线对照本包原生界面能力与目标宿主清单")
+    p_native.add_argument("target")
+    p_native.add_argument("--host-inventory", help="宿主公开 JSON 清单；默认使用 SDK 内置清单")
+    p_native.add_argument("--json", action="store_true", dest="as_json")
+
     p_val = tsub.add_parser("validate", help="校验主题源码目录或 .rebtheme 文件（安全 + 协议 + 对比度）")
     p_val.add_argument("target", help="源码目录或 .rebtheme 文件路径")
     p_val.add_argument("--json", action="store_true", dest="as_json")
@@ -177,6 +182,14 @@ def main(argv: list[str] | None = None) -> int:
                 force=args.force,
             )
             return _emit(res, args.as_json)
+
+        if cmd == "native-plan":
+            from .native_plan import plan_native
+            result = plan_native(args.target, args.host_inventory)
+            if not args.as_json:
+                for cap, module in result.get("nativeModules", {}).items():
+                    print(f"{cap}: {module['status']}")
+            return _emit(result, args.as_json)
 
         if cmd == "validate":
             rep, _ = load_theme_source(args.target)

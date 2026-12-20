@@ -1,0 +1,35 @@
+{
+  "dslVersion": 2,
+  "target": "player.controls.more",
+  "root": {
+    "type": "column",
+    "children": [
+      {
+        "type": "button",
+        "id": "exit",
+        "text": "返回",
+        "action": "@player/back",
+        "width": "wrap",
+        "height": "32dp"
+      },
+      {
+        "type": "button",
+        "id": "toggle",
+        "text": "播放",
+        "action": "@player/toggle",
+        "width": "wrap",
+        "height": "32dp",
+        "bind": "player.playLabel",
+        "gesture": "dialSeek"
+      },
+      {
+        "type": "button",
+        "id": "speed",
+        "text": "倍速",
+        "action": "@player/speed",
+        "width": "wrap",
+        "height": "32dp"
+      }
+    ]
+  }
+}

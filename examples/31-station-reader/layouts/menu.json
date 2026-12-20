@@ -1,0 +1,18 @@
+{
+  "dslVersion": 2,
+  "target": "menu.surface",
+  "root": {
+    "type": "radial",
+    "items": "menu.enabled",
+    "pageSize": 8,
+    "menuGeometry": "wheel",
+    "activation": "doubleTap",
+    "showIcons": true,
+    "children": [
+      {
+        "type": "button",
+        "bind": "menu.label"
+      }
+    ]
+  }
+}

@@ -56,23 +56,7 @@
       "description": "必需宿主能力列表；存在未知能力时宿主拒绝启用。",
       "items": {
         "type": "string",
-        "enum": [
-          "colors.semantic",
-          "typography.scale",
-          "shapes.radius",
-          "shapes.stroke",
-          "effects.glass",
-          "effects.ambient_glow",
-          "effects.background_scrim",
-          "layout.template",
-          "layout.dsl_v2",
-          "player.hud_v1",
-          "menu.surface_v1",
-          "motion.transition",
-          "settings.declarative",
-          "scope.page",
-          "scope.component"
-        ]
+        "enum": ["assets.host_glyphs_v1", "colors.semantic", "dialog.presentation_v1", "effects.ambient_glow", "effects.background_scrim", "effects.glass", "home.dashboard_v1", "input.hardware_v1", "layout.dsl_v2", "layout.template", "layout.variants_v1", "list.surface_v1", "menu.fan_v1", "menu.surface_v1", "menu.wheel_v2", "message.composer_v1", "message.presentation_v2", "motion.transition", "navigation.corner_shortcuts_v1", "navigation.quick_panel_v1", "notice.presentation_v1", "notice.shake_dismiss_v1", "page.native_frame_v1", "page.scroll_overlay_v1", "player.controls_v1", "player.controls_v2", "player.hud_v1", "scope.component", "scope.page", "settings.declarative", "settings.form_v1", "shapes.radius", "shapes.stroke", "theme.module_mix_v1", "theme.partial_v1", "typography.scale", "watch.comfort_v1"]
       }
     },
     "optional": {
@@ -82,6 +66,13 @@
       "items": {
         "type": "string"
       }
+    },
+    "moduleExports": {
+      "description": "可供独立混搭的模块。省略按包内实际内容识别，空数组明确不导出。",
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 3,
+      "items": { "type": "string", "enum": ["player", "menu", "palette"] }
     },
     "supportedScopes": {
       "type": "array",

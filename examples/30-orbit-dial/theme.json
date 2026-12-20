@@ -1,0 +1,77 @@
+{
+  "colors": {
+    "primary": "#345664",
+    "secondary": "#66D7CB",
+    "background": "#111E29",
+    "textPrimary": "#F4FBFB",
+    "card": "#23383D"
+  },
+  "layouts": {
+    "player.controls.normal": "layouts/normal.json",
+    "player.controls.more": "layouts/more.json",
+    "player.controls.locked": "layouts/locked.json",
+    "player.controls.fullscreen": "layouts/fullscreen.json",
+    "menu.surface": "layouts/menu.json",
+    "player.hud": "layouts/hud.json"
+  },
+  "settings": [
+    {
+      "id": "panel",
+      "title": "启用角滑快捷面板",
+      "type": "switch",
+      "default": false
+    }
+  ],
+  "nativeModules": {
+    "player.controls_v2": {
+      "buttonAngles": {
+        "back": -54,
+        "play": 180,
+        "more": 54,
+        "lock": 0
+      },
+      "radiusPermille": 771,
+      "moreArc": {
+        "id": "arc",
+        "slotAngles": [
+          -78,
+          -30,
+          26,
+          78
+        ]
+      },
+      "playHold": "sleep_timer"
+    },
+    "menu.wheel_v2": {
+      "paging": "fixedPolesCyclic",
+      "centerPreview": "label",
+      "innerRadiusFraction": 0.4,
+      "outerRadiusFraction": 0.95,
+      "sectorGapDeg": 4
+    },
+    "message.presentation_v2": {
+      "bubbleRadiusDp": 12,
+      "toolColumns": 2,
+      "ordinaryDialog": {
+        "rowMinHeightDp": 52
+      }
+    },
+    "navigation.quick_panel_v1": {
+      "enabledSetting": "panel",
+      "safeInsetDp": 8,
+      "slotStepDeg": 18
+    }
+  },
+  "light": {
+    "colors": {
+      "background": "#F5FBFA",
+      "surface": "#F1F7F6",
+      "card": "#DBE9E7",
+      "primary": "#315763",
+      "textPrimary": "#12292E",
+      "textSecondary": "#374E53",
+      "onPrimary": "#FFFFFF",
+      "link": "#205968"
+    }
+  }
+}

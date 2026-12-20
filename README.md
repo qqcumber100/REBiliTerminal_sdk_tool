@@ -82,5 +82,6 @@ rebili-sdk theme build examples/10-linear-controls linear.rebtheme --json
 ## 单元测试
 
 ```bash
+pip install -e ".[test]"  # Draft 2020-12 编辑器契约校验，仅为测试依赖
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
