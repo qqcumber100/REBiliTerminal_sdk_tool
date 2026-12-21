@@ -17,7 +17,6 @@ from typing import Any
 from rebili_sdk.host_inventory import load_inventory
 
 _INVENTORY = load_inventory()
-
 SUPPORTED_SCHEMA_VERSION = 1
 MAX_INHERITANCE_DEPTH = 8
 MAX_ZIP_ENTRIES = 256
