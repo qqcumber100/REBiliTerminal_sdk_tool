@@ -389,7 +389,11 @@ def export_contracts_snapshot() -> dict[str, Any]:
     from rebili_sdk.scroll_overlay import PAGES as SCROLL_PAGES, ACTIONS as SCROLL_ACTIONS
     from rebili_sdk.player_hud import CONTROL_ACTIONS, CONTROL_TARGETS, CONTROL_CAP, REPEAT_ACTIONS, HUD_ACTIONS, HUD_TEXT, HUD_CAPABILITY, HUD_TARGET
     from rebili_sdk.hardware_input import BOUNDS as HARDWARE_BOUNDS, CAPABILITY as HARDWARE_CAP, LIST_PAGES as HARDWARE_LIST_PAGES
+    from rebili_sdk.layout_variants import ALLOWED as VARIANT_ALLOWED, CAPABILITY as VARIANT_CAPABILITY, MAX_VARIANTS
     return {
+        "layoutVariants": {"capability": VARIANT_CAPABILITY, "default": "root", "maxVariantsPerFile": MAX_VARIANTS,
+                           "conditions": {k: list(v) for k, v in VARIANT_ALLOWED.items()}, "priority": "firstMatch",
+                           "largeTextFromFontScale": 1.30, "defaultRequiredSlotsPreserved": True},
         "dashboard": {"capability": "home.dashboard_v1", "field": "dashboard",
                       "panels": ["continue", "downloads", "favorites"], "layouts": ["list", "pairs"]},
         "hardwareInput": {"capability": HARDWARE_CAP, "bounds": {k: list(v) for k, v in HARDWARE_BOUNDS.items()},
