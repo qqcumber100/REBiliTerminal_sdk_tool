@@ -395,6 +395,7 @@ def export_contracts_snapshot() -> dict[str, Any]:
                             "tools": ["image", "emote", "newline", "phrases"], "jumpOnNew": "boolean"},
         "noticePresentation": {"requires": "notice.presentation_v1", "forms": ["banner", "capsule"],
                                "edges": ["top", "bottom"], "timing": ["host", "reading"], "background": "#RRGGBB",
+                               "shakeDismiss": "notice.shake_dismiss_v1 (optional), passive + foreground + host opt-in only",
                                "unreadHint": "requires separate, default-off host setting"},
         "menuSurface": {"target": "menu.surface", "requires": "menu.surface_v1", "items": "menu.enabled",
                         "pageSizes": [4, 6, 8], "activation": ["tap", "doubleTap"], "itemBind": "menu.label"},
