@@ -390,6 +390,8 @@ def export_contracts_snapshot() -> dict[str, Any]:
     from rebili_sdk.player_hud import CONTROL_ACTIONS, CONTROL_TARGETS, CONTROL_CAP, REPEAT_ACTIONS, HUD_ACTIONS, HUD_TEXT, HUD_CAPABILITY, HUD_TARGET
     from rebili_sdk.hardware_input import BOUNDS as HARDWARE_BOUNDS, CAPABILITY as HARDWARE_CAP, LIST_PAGES as HARDWARE_LIST_PAGES
     return {
+        "dashboard": {"capability": "home.dashboard_v1", "field": "dashboard",
+                      "panels": ["continue", "downloads", "favorites"], "layouts": ["list", "pairs"]},
         "hardwareInput": {"capability": HARDWARE_CAP, "bounds": {k: list(v) for k, v in HARDWARE_BOUNDS.items()},
                           "playerDpad": ["focus"], "listPages": list(HARDWARE_LIST_PAGES), "requiresUserOptIn": True},
         "nativeFrame": native_frame.inventory(),

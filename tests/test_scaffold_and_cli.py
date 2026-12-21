@@ -52,6 +52,7 @@ class ScaffoldCliAndStudioTest(unittest.TestCase):
         self.assertFalse(baseline - {d.name for d in dirs})
         self.assertIn(ex_dir / "list-page-surface", dirs)
         self.assertIn(ex_dir / "native-page-frame", dirs)
+        self.assertIn(ex_dir / "19-native-dashboard", dirs)
         with tempfile.TemporaryDirectory() as tmp:
             for d in dirs:
                 out_pkg = Path(tmp) / f"{d.name}.rebtheme"
