@@ -1,0 +1,74 @@
+{
+  "colors": {
+    "primary": "#FE679A",
+    "primaryDark": "#C2185B",
+    "primaryLight": "#FF9CBE",
+    "secondary": "#E8A0BC",
+    "background": "#0B0B0B",
+    "surface": "#1C1C1C",
+    "card": "#262626",
+    "textPrimary": "#EBE0E2",
+    "textSecondary": "#999999",
+    "onPrimary": "#FFFFFF",
+    "onSurface": "#EBE0E2",
+    "error": "#FF5722",
+    "link": "#FF9CBE"
+  },
+  "shapes": {
+    "cardRadiusDp": "12dp",
+    "buttonRadiusDp": "16dp",
+    "cardStrokeDp": "0.5dp"
+  },
+  "typography": {
+    "bodySp": "12sp",
+    "captionSp": "11sp"
+  },
+  "layouts": {
+    "player.hud": "layouts/hud.json"
+  },
+  "settings": [
+    {
+      "id": "top_shortcut",
+      "title": "顶部加号按钮",
+      "type": "single_choice",
+      "options": [
+        "@player/danmaku",
+        "@player/speed",
+        "@player/quality",
+        "@player/loop",
+        "@player/seek_forward",
+        "@player/seek_back",
+        "@player/more"
+      ],
+      "default": "@player/danmaku"
+    },
+    {
+      "id": "bottom_shortcut",
+      "title": "左下加号按钮",
+      "type": "single_choice",
+      "options": [
+        "@player/danmaku",
+        "@player/speed",
+        "@player/quality",
+        "@player/loop",
+        "@player/seek_forward",
+        "@player/seek_back",
+        "@player/more"
+      ],
+      "default": "@player/speed"
+    }
+  ],
+  "light": {
+    "colors": {
+      "primary": "#FE679A",
+      "secondary": "#E8A0BC",
+      "background": "#0B0B0B",
+      "surface": "#1C1C1C",
+      "card": "#262626",
+      "textPrimary": "#EBE0E2",
+      "textSecondary": "#999999",
+      "onPrimary": "#FFFFFF",
+      "link": "#FF9CBE"
+    }
+  }
+}

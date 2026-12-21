@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "org.qookie.player_hud",
+  "name": "Qookie 圆屏播放器",
+  "author": "Qookie 主题移植",
+  "version": "1.0.0",
+  "requires": [
+    "layout.dsl_v2",
+    "player.hud_v1"
+  ],
+  "supportedScopes": [
+    "page"
+  ],
+  "moduleExports": [
+    "player"
+  ]
+}

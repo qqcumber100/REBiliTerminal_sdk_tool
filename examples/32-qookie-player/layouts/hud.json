@@ -1,0 +1,361 @@
+{
+  "dslVersion": 2,
+  "target": "player.hud",
+  "root": {
+    "type": "stack",
+    "width": "match",
+    "height": "match",
+    "children": [
+      {
+        "type": "svg",
+        "svgAsset": "assets/icons/more_arc.svg",
+        "width": "53.6dp",
+        "height": "145dp",
+        "layoutGravity": "end|center_vertical",
+        "marginEndDp": 9.3,
+        "visibleWhen": "expanded"
+      },
+      {
+        "type": "svg",
+        "svgAsset": "assets/icons/capsule_top.svg",
+        "width": "106.7dp",
+        "height": "37dp",
+        "layoutGravity": "top|center_horizontal",
+        "marginTopDp": 12.7
+      },
+      {
+        "type": "row",
+        "width": "wrap",
+        "height": "18dp",
+        "layoutGravity": "top|center_horizontal",
+        "marginTopDp": 17.6,
+        "gravity": "center",
+        "gapDp": 5,
+        "children": [
+          {
+            "type": "text",
+            "bind": "player.clock",
+            "text": "11:45",
+            "textColor": "#FFFFFF",
+            "textSizeSp": 11,
+            "bold": true,
+            "singleLine": true
+          },
+          {
+            "type": "text",
+            "bind": "player.battery",
+            "text": "14%+",
+            "textColor": "#CCFFFFFF",
+            "textSizeSp": 9,
+            "singleLine": true
+          }
+        ]
+      },
+      {
+        "type": "seek",
+        "width": "103.9dp",
+        "height": "20dp",
+        "layoutGravity": "top|center_horizontal",
+        "marginTopDp": 139.8
+      },
+      {
+        "type": "row",
+        "width": "wrap",
+        "height": "14dp",
+        "layoutGravity": "top|center_horizontal",
+        "marginTopDp": 158.8,
+        "gravity": "center",
+        "gapDp": 1,
+        "children": [
+          {
+            "type": "text",
+            "bind": "player.elapsed",
+            "text": "0:00",
+            "textColor": "#FFFFFF",
+            "textSizeSp": 9,
+            "bold": true,
+            "singleLine": true
+          },
+          {
+            "type": "text",
+            "text": "/",
+            "textColor": "#FFFFFF",
+            "textSizeSp": 9,
+            "singleLine": true
+          },
+          {
+            "type": "text",
+            "bind": "player.duration",
+            "text": "0:00",
+            "textColor": "#FFFFFF",
+            "textSizeSp": 9,
+            "bold": true,
+            "singleLine": true
+          }
+        ]
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 73,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "more_danmaku",
+            "action": "@player/danmaku",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "#B31C1C1C",
+            "strokeDp": 0.5,
+            "strokeColor": "#363636",
+            "svgAsset": "assets/icons/ic_danmaku.svg",
+            "svgTint": "$primary",
+            "textSizeSp": 12
+          }
+        ],
+        "visibleWhen": "expanded"
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 94,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "more_loop",
+            "action": "@player/loop",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "#B31C1C1C",
+            "strokeDp": 0.5,
+            "strokeColor": "#363636",
+            "svgAsset": "assets/icons/ic_loop.svg",
+            "svgTint": "$primary",
+            "textSizeSp": 12
+          }
+        ],
+        "visibleWhen": "expanded"
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 115,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "more_quality",
+            "action": "@player/quality",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "#B31C1C1C",
+            "strokeDp": 0.5,
+            "strokeColor": "#363636",
+            "svgAsset": "assets/icons/ic_quality.svg",
+            "svgTint": "$primary",
+            "textSizeSp": 12
+          }
+        ],
+        "visibleWhen": "expanded"
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": -52,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "back",
+            "action": "@player/back",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "#B31C1C1C",
+            "strokeDp": 0.5,
+            "strokeColor": "#363636",
+            "svgAsset": "assets/icons/ic_back.svg",
+            "svgTint": "$primary",
+            "textSizeSp": 12
+          }
+        ]
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 52,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "plus_top",
+            "action": "@player/danmaku",
+            "actionSetting": "top_shortcut",
+            "bind": "player.actionLabel",
+            "text": "+",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "#B31C1C1C",
+            "strokeDp": 0.5,
+            "strokeColor": "#363636",
+            "textColor": "$primary",
+            "textSizeSp": 10,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 128,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "more",
+            "action": "@player/more",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "#B31C1C1C",
+            "strokeDp": 0.5,
+            "strokeColor": "#363636",
+            "svgAsset": "assets/icons/ic_menu.svg",
+            "svgTint": "$primary",
+            "textSizeSp": 12
+          }
+        ]
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 154,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "vol_add",
+            "action": "@player/volume_up",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "#B31C1C1C",
+            "strokeDp": 0.5,
+            "strokeColor": "#363636",
+            "svgAsset": "assets/icons/ic_volume_up.svg",
+            "svgTint": "$primary",
+            "textSizeSp": 12
+          }
+        ]
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 180,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "play",
+            "action": "@player/toggle",
+            "text": "播放",
+            "bind": "player.playLabel",
+            "gesture": "dialSeek",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "$primary",
+            "textColor": "$onPrimary",
+            "textSizeSp": 10,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 206,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "vol_cut",
+            "action": "@player/volume_down",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "#B31C1C1C",
+            "strokeDp": 0.5,
+            "strokeColor": "#363636",
+            "svgAsset": "assets/icons/ic_volume_down.svg",
+            "svgTint": "$primary",
+            "textSizeSp": 12
+          }
+        ]
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 232,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "plus_bottom",
+            "action": "@player/speed",
+            "actionSetting": "bottom_shortcut",
+            "bind": "player.actionLabel",
+            "text": "+",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "#B31C1C1C",
+            "strokeDp": 0.5,
+            "strokeColor": "#363636",
+            "textColor": "$primary",
+            "textSizeSp": 10,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "radial",
+        "width": "match",
+        "height": "match",
+        "startDeg": 270,
+        "radiusFraction": 0.957,
+        "children": [
+          {
+            "type": "button",
+            "id": "lock",
+            "action": "@player/lock",
+            "width": "32dp",
+            "height": "32dp",
+            "radiusDp": 16,
+            "bg": "$transparent",
+            "svgAsset": "assets/icons/ic_lock.svg",
+            "svgTint": "$primary",
+            "textSizeSp": 11,
+            "alpha": 0.75
+          }
+        ]
+      }
+    ]
+  }
+}
