@@ -48,6 +48,7 @@ class ScaffoldCliAndStudioTest(unittest.TestCase):
         self.assertIn(ex_dir / "fan-menu", dirs)
         self.assertTrue({f"{i:02d}" for i in range(1, 12)} <= {d.name.split("-")[0] for d in dirs})
         self.assertIn("author-settings", {d.name for d in dirs})
+        self.assertIn(ex_dir / "list-page-surface", dirs)
         with tempfile.TemporaryDirectory() as tmp:
             for d in dirs:
                 out_pkg = Path(tmp) / f"{d.name}.rebtheme"
