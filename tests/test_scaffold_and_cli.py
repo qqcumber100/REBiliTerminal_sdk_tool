@@ -46,6 +46,8 @@ class ScaffoldCliAndStudioTest(unittest.TestCase):
         # 逐项构建全部官方示例，不因其他功能新增示例而误报。
         self.assertGreaterEqual(len(dirs), 12)
         self.assertIn(ex_dir / "fan-menu", dirs)
+        self.assertTrue({f"{i:02d}" for i in range(1, 12)} <= {d.name.split("-")[0] for d in dirs})
+        self.assertIn("author-settings", {d.name for d in dirs})
         with tempfile.TemporaryDirectory() as tmp:
             for d in dirs:
                 out_pkg = Path(tmp) / f"{d.name}.rebtheme"

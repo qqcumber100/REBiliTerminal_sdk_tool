@@ -387,6 +387,8 @@ def export_contracts_snapshot() -> dict[str, Any]:
     from rebili_sdk.dialog_presentation import CAPABILITY as DIALOG_CAPABILITY, ROLES as DIALOG_ROLES
     from rebili_sdk.player_hud import HUD_ACTIONS, HUD_TEXT, HUD_CAPABILITY, HUD_TARGET
     return {
+        "settingsForm": {"requires": "settings.form_v1", "scopes": ["global", "list", "player"],
+                         "maxSettings": 64, "orderGroupSize": [2, 12], "commit": "explicit"},
         "cornerShortcuts": {"requires": CORNER_CAP, "settingRefs": ["upperRight", "lowerRight", "distanceDp"],
                             "actions": sorted(CORNER_ACTIONS), "distanceDp": [20, 64], "defaultOff": True},
         "dialogPresentation": {"requires": DIALOG_CAPABILITY, "roles": DIALOG_ROLES},

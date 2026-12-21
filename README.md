@@ -93,3 +93,5 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 应用内反馈（横幅、胶囊与可选前台未读入口）：见[提示契约](docs/in-app-notice-v1.md)及[可打包示例](examples/14-in-app-notice)。
 
 [会话内输入工具示例](examples/15-message-composer/) 使用 [message.composer_v1](docs/message-composer-v1.md) 自定义私信输入区的布局和工具顺序，保留原生编辑器、选图和发送逻辑。
+
+- [插件自己的设置页：分组、预览与拖拽排序](docs/author-settings.md)
