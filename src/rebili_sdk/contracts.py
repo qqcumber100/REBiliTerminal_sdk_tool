@@ -384,10 +384,18 @@ def is_action_allowed_on_page(page_id: str, action_id: str) -> bool:
 def export_contracts_snapshot() -> dict[str, Any]:
     """导出完整宿主契约字典，供 `rebili-sdk contracts --json` 与 AI Agent 直接读取。"""
     from rebili_sdk.corner_shortcuts import ACTIONS as CORNER_ACTIONS, CAPABILITY as CORNER_CAP
+    from rebili_sdk.dialog_presentation import CAPABILITY as DIALOG_CAPABILITY, ROLES as DIALOG_ROLES
     from rebili_sdk.player_hud import HUD_ACTIONS, HUD_TEXT, HUD_CAPABILITY, HUD_TARGET
     return {
         "cornerShortcuts": {"requires": CORNER_CAP, "settingRefs": ["upperRight", "lowerRight", "distanceDp"],
                             "actions": sorted(CORNER_ACTIONS), "distanceDp": [20, 64], "defaultOff": True},
+        "dialogPresentation": {"requires": DIALOG_CAPABILITY, "roles": DIALOG_ROLES},
+        "messageComposer": {"target": "message.private", "requires": "message.composer_v1",
+                            "launcher": ["full", "center"], "controls": ["stacked", "row"],
+                            "tools": ["image", "emote", "newline", "phrases"], "jumpOnNew": "boolean"},
+        "noticePresentation": {"requires": "notice.presentation_v1", "forms": ["banner", "capsule"],
+                               "edges": ["top", "bottom"], "timing": ["host", "reading"], "background": "#RRGGBB",
+                               "unreadHint": "requires separate, default-off host setting"},
         "menuSurface": {"target": "menu.surface", "requires": "menu.surface_v1", "items": "menu.enabled",
                         "pageSizes": [4, 6, 8], "activation": ["tap", "doubleTap"], "itemBind": "menu.label"},
         "playerHud": {"target": HUD_TARGET, "requires": HUD_CAPABILITY, "actions": sorted(HUD_ACTIONS),
