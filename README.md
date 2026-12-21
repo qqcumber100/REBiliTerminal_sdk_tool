@@ -71,6 +71,8 @@ rebili-sdk theme push dist/ocean.rebtheme --json
 
 ### 让插件作者自行编写播放器控制层
 
+[四态控制层协议](docs/player-control-scenes.md)允许独立编排普通、更多、锁定和全屏画面；点播与本地视频可用，旧版 HUD 保持兼容。
+
 [HUD 协议与安全边界](docs/player-hud-v1.md)。对比 [轨道布局 + 普通页面环形菜单](examples/09-orbit-controls/) 与 [文字行播放器](examples/10-linear-controls/)：主题 ID、布局树、配色和操作区都来自各自的包；播放、定位、锁定仍由终端执行。
 
 ```sh

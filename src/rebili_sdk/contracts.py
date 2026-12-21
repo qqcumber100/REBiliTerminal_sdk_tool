@@ -385,7 +385,7 @@ def export_contracts_snapshot() -> dict[str, Any]:
     """导出完整宿主契约字典，供 `rebili-sdk contracts --json` 与 AI Agent 直接读取。"""
     from rebili_sdk.corner_shortcuts import ACTIONS as CORNER_ACTIONS, CAPABILITY as CORNER_CAP
     from rebili_sdk.dialog_presentation import CAPABILITY as DIALOG_CAPABILITY, ROLES as DIALOG_ROLES
-    from rebili_sdk.player_hud import HUD_ACTIONS, HUD_TEXT, HUD_CAPABILITY, HUD_TARGET
+    from rebili_sdk.player_hud import CONTROL_ACTIONS, CONTROL_TARGETS, CONTROL_CAP, REPEAT_ACTIONS, HUD_ACTIONS, HUD_TEXT, HUD_CAPABILITY, HUD_TARGET
     return {
         "settingsForm": {"requires": "settings.form_v1", "scopes": ["global", "list", "player"],
                          "maxSettings": 64, "orderGroupSize": [2, 12], "commit": "explicit"},
@@ -402,6 +402,10 @@ def export_contracts_snapshot() -> dict[str, Any]:
         "menuSurface": {"target": "menu.surface", "requires": "menu.surface_v1", "items": "menu.enabled",
                         "pageSizes": [4, 6, 8], "activation": ["tap", "doubleTap"], "itemBind": "menu.label",
                         "menuGeometry": ["wheel", "fan"], "fanRequires": "menu.fan_v1"},
+        "playerControls": {"targets": sorted(CONTROL_TARGETS), "requires": CONTROL_CAP,
+                           "actions": sorted(CONTROL_ACTIONS), "repeatActions": sorted(REPEAT_ACTIONS),
+                           "textBinds": sorted(HUD_TEXT | {"player.timeDisplay"}), "lockedReadOnly": True,
+                           "maxNodesPerScene": 40},
         "playerHud": {"target": HUD_TARGET, "requires": HUD_CAPABILITY, "actions": sorted(HUD_ACTIONS),
                       "textBinds": sorted(HUD_TEXT), "shapes": ["round"], "layouts": ["radial", "seek"]},
         "schemaVersion": SUPPORTED_SCHEMA_VERSION,
