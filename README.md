@@ -107,3 +107,5 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 主题可以为已适配列表声明页首时钟电量、滚动时的胶囊、菜单/刷新/回顶、末行留白和可降级的卡片缩放。参见[协议与真机验收](docs/scroll-overlay-v1.md)和[可打包示例](examples/scroll-overlay)。
 
 可选的[自定义首页](docs/home-dashboard-v1.md)支持排列继续播放、离线缓存和收藏夹三个原生面板。
+
+[模块混搭作者指南](docs/module-mix-v1.md)：允许用户分别挑选播放器控制层、主菜单和配色，而不必启用整个主题包。

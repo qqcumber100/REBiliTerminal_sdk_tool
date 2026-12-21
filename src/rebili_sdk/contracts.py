@@ -437,6 +437,8 @@ def export_contracts_snapshot() -> dict[str, Any]:
             "assetAllowedExtensions": {k: list(v) for k, v in ASSET_ALLOWED_EXTENSIONS.items()},
         },
         "capabilities": list(KNOWN_HOST_CAPABILITIES),
+        "moduleMix": {"capability": "theme.module_mix_v1", "manifestField": "moduleExports",
+                      "slots": ["player", "menu", "palette"], "choicesOwnedBy": "host_user"},
         "surfaces": _INVENTORY["surfaces"],
         "hostGlyphs": _INVENTORY["hostGlyphs"],
         "nativeModules": _INVENTORY["nativeModules"],
