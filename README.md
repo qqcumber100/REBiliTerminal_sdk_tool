@@ -99,3 +99,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 [会话内输入工具示例](examples/15-message-composer/) 使用 [message.composer_v1](docs/message-composer-v1.md) 自定义私信输入区的布局和工具顺序，保留原生编辑器、选图和发送逻辑。
 
 - [插件自己的设置页：分组、预览与拖拽排序](docs/author-settings.md)
+
+### 按滚动状态定制列表浮层
+
+主题可以为已适配列表声明页首时钟电量、滚动时的胶囊、菜单/刷新/回顶、末行留白和可降级的卡片缩放。参见[协议与真机验收](docs/scroll-overlay-v1.md)和[可打包示例](examples/scroll-overlay)。

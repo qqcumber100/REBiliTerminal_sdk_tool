@@ -178,6 +178,19 @@
         "unreadHint": {"type": "boolean"}
       }
     },
+    "scrollOverlay": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actions": {"type": "array", "maxItems": 3, "uniqueItems": true, "items": {"enum": ["menu", "refresh", "top"]}},
+        "excludePages": {"type": "array", "uniqueItems": true, "items": {"enum": ["home.recommend", "dynamic.feed", "user.history", "favorite.videos", "favorite.folders", "home.watch_later", "home.follow", "home.live", "home.hotsearch", "downloads.list"]}},
+        "status": {"enum": ["off", "clock", "clockBattery"]},
+        "hideWhileScrolling": {"type": "boolean"},
+        "idleCollapseMs": {"oneOf": [{"const": 0}, {"type": "integer", "minimum": 1000, "maximum": 10000}]},
+        "endPaddingDp": {"type": "integer", "minimum": 0, "maximum": 80},
+        "cardDepth": {"type": "boolean"}
+      }
+    },
     "cornerShortcuts": {
       "type": "object", "additionalProperties": false,
       "anyOf": [{ "required": ["upperRight"] }, { "required": ["lowerRight"] }],

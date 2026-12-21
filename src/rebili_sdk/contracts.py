@@ -386,8 +386,11 @@ def export_contracts_snapshot() -> dict[str, Any]:
     from rebili_sdk.corner_shortcuts import ACTIONS as CORNER_ACTIONS, CAPABILITY as CORNER_CAP
     from rebili_sdk.dialog_presentation import CAPABILITY as DIALOG_CAPABILITY, ROLES as DIALOG_ROLES
     from rebili_sdk import list_surface
+    from rebili_sdk.scroll_overlay import PAGES as SCROLL_PAGES, ACTIONS as SCROLL_ACTIONS
     from rebili_sdk.player_hud import CONTROL_ACTIONS, CONTROL_TARGETS, CONTROL_CAP, REPEAT_ACTIONS, HUD_ACTIONS, HUD_TEXT, HUD_CAPABILITY, HUD_TARGET
     return {
+        "scrollOverlay": {"requires": "page.scroll_overlay_v1", "themeField": "scrollOverlay",
+                          "eligiblePages": list(SCROLL_PAGES), "actions": list(SCROLL_ACTIONS)},
         "listPageSurface": {"requires": list_surface.CAPABILITY,
                             "targets": [list_surface.PREFIX + p for p in list_surface.PAGES],
                             "extensionPagePattern": list_surface.EXTENSION_ID.pattern,
