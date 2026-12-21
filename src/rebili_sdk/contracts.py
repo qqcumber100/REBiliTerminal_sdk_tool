@@ -388,7 +388,10 @@ def export_contracts_snapshot() -> dict[str, Any]:
     from rebili_sdk import list_surface, native_frame
     from rebili_sdk.scroll_overlay import PAGES as SCROLL_PAGES, ACTIONS as SCROLL_ACTIONS
     from rebili_sdk.player_hud import CONTROL_ACTIONS, CONTROL_TARGETS, CONTROL_CAP, REPEAT_ACTIONS, HUD_ACTIONS, HUD_TEXT, HUD_CAPABILITY, HUD_TARGET
+    from rebili_sdk.hardware_input import BOUNDS as HARDWARE_BOUNDS, CAPABILITY as HARDWARE_CAP, LIST_PAGES as HARDWARE_LIST_PAGES
     return {
+        "hardwareInput": {"capability": HARDWARE_CAP, "bounds": {k: list(v) for k, v in HARDWARE_BOUNDS.items()},
+                          "playerDpad": ["focus"], "listPages": list(HARDWARE_LIST_PAGES), "requiresUserOptIn": True},
         "nativeFrame": native_frame.inventory(),
         "scrollOverlay": {"requires": "page.scroll_overlay_v1", "themeField": "scrollOverlay",
                           "eligiblePages": list(SCROLL_PAGES), "actions": list(SCROLL_ACTIONS)},

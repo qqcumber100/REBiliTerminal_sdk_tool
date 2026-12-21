@@ -71,6 +71,8 @@ rebili-sdk theme push dist/ocean.rebtheme --json
 | [`examples/`](examples/) | 参考工程（含多文件主题、两种播放器 HUD、轮盘与扇叶菜单） |
 | [`schemas/`](schemas/) | `manifest.schema.json` 与 `theme.schema.json`（Draft 2020-12） |
 
+[表冠与方向键](docs/hardware-input-v1.md)：为原生列表、点播进度和焦点导航设定可选步距或模式。附[可打包示例](docs/examples/hardware-input/)，不会改动系统键。
+
 ### 让插件作者自行编写播放器控制层
 
 [四态控制层协议](docs/player-control-scenes.md)允许独立编排普通、更多、锁定和全屏画面；点播与本地视频可用，旧版 HUD 保持兼容。
