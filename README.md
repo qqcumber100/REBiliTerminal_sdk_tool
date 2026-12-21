@@ -114,3 +114,5 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 可选的[自定义首页](docs/home-dashboard-v1.md)支持排列继续播放、离线缓存和收藏夹三个原生面板。
 
 [模块混搭作者指南](docs/module-mix-v1.md)：允许用户分别挑选播放器控制层、主菜单和配色，而不必启用整个主题包。
+
+只想发布字体、留白或单个组件覆盖？见[局部继承包及配套父子示例](docs/partial-inheritance.md)。
