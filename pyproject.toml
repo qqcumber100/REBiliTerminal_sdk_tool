@@ -24,6 +24,9 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
 ]
 
+[project.optional-dependencies]
+test = ["jsonschema>=4.18,<5"]
+
 [project.scripts]
 rebili-sdk = "rebili_sdk.cli:main"
 
@@ -33,3 +36,6 @@ Repository = "https://github.com/zisekongling/REBiliTerminal_sdk_tool"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+rebili_sdk = ["host-inventory.json"]

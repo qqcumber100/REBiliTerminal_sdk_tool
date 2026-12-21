@@ -7,7 +7,11 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from rebili_sdk.menu_surface import validate_menu_surface
-from rebili_sdk.player_hud import HUD_ACTIONS, HUD_TARGET, validate_hud_layout
+from rebili_sdk.player_hud import CONTROL_ACTIONS, CONTROL_TARGETS, HUD_ACTIONS, HUD_TARGET, valid_control_targets, validate_hud_layout
+from rebili_sdk.native_frame import validate_native_frame
+from rebili_sdk.native_modules import validate_glyph
+from rebili_sdk.list_surface import validate_list_surface
+from rebili_sdk.layout_variants import branches
 from rebili_sdk.contracts import (
     HOST_PAGES, MAX_TOTAL_UNCOMPRESSED_BYTES, MAX_ZIP_ENTRIES, SENSITIVE_TOKENS,
 )
@@ -104,7 +108,7 @@ def _invalid_constant(value: str) -> None:
 
 def _validate_document(
     doc: Any, *, target: str, path: str, asset_files: dict[str, bytes],
-    errors: list[str], capabilities: Iterable[str], settings: Any = None,
+    errors: list[str], capabilities: Iterable[str], settings: Any = None, optional: Iterable[str] = (),
 ) -> None:
     """宿主的 Layout DSL 1..2 共用同一组节点及动作；未知行为不能随包放行。"""
     if not isinstance(doc, dict):
@@ -117,8 +121,10 @@ def _validate_document(
     errors.extend(f"layouts[{target}] ({path}): {msg}" for msg in
                   validate_hud_layout(doc, target, capabilities, settings))
     errors.extend(f"layouts[{target}] ({path}): {msg}" for msg in validate_menu_surface(doc, target, capabilities))
-    node_types = DSL_NODE_TYPES | {"seek"} if target == HUD_TARGET else DSL_NODE_TYPES
-    actions = HUD_ACTIONS if target == HUD_TARGET else DSL_ACTIONS
+    for check in (validate_native_frame, validate_list_surface):
+        errors.extend(f"layouts[{target}] ({path}): {msg}" for msg in check(doc, target, capabilities))
+    node_types = DSL_NODE_TYPES | {"seek"} if target in CONTROL_TARGETS or target == HUD_TARGET else DSL_NODE_TYPES
+    actions = CONTROL_ACTIONS if target in CONTROL_TARGETS else HUD_ACTIONS if target == HUD_TARGET else DSL_ACTIONS
     count = 0
 
     def walk(node: Any, depth: int, label: str) -> None:
@@ -135,6 +141,7 @@ def _validate_document(
         if not isinstance(node, dict):
             errors.append(f"{label}: 节点必须是对象")
             return
+        errors.extend(validate_glyph(node, target, set(capabilities) | set(optional)))
         kind = node.get("type")
         if not isinstance(kind, str) or kind.strip().lower() not in node_types:
             errors.append(f"{label}: 不支持的节点类型 {kind!r}")
@@ -166,9 +173,11 @@ def _validate_document(
 
 def validate_layouts(
     overrides: Any, asset_files: dict[str, bytes] | None, errors: list[str], *,
-    capabilities: Iterable[str] = (), settings: Any = None,
+    capabilities: Iterable[str] = (), optional: Iterable[str] = (), settings: Any = None,
 ) -> None:
     refs = _layout_refs(overrides, errors)
+    if not valid_control_targets(refs.keys()):
+        errors.append("播放器控制层必须完整声明四个画面")
     if asset_files is None:  # 单独校验 metadata 时没有文件表；build/validate ZIP 总是传字典（可空）。
         return
     targets: dict[str, list[str]] = {}
@@ -198,6 +207,7 @@ def validate_layouts(
         if any(token in text for token in SENSITIVE_TOKENS):
             errors.append(f"{path}: 布局含敏感信息或本机绝对路径")
             continue
-        for target in names:
-            _validate_document(doc, target=target, path=path, asset_files=asset_files,
-                               errors=errors, capabilities=capabilities, settings=settings)
+        for name, view in branches(doc, set(capabilities) | set(optional), errors):
+            for target in names:
+                _validate_document(view, target=target, path=path if name is None else f"{path}#{name}",
+                                   asset_files=asset_files, errors=errors, capabilities=capabilities, settings=settings, optional=optional)

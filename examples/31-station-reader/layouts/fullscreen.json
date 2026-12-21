@@ -1,0 +1,59 @@
+{
+  "dslVersion": 2,
+  "target": "player.controls.fullscreen",
+  "root": {
+    "type": "column",
+    "children": [
+      {
+        "type": "text",
+        "bind": "player.timeDisplay",
+        "height": "wrap"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "button",
+            "id": "back",
+            "text": "返回",
+            "action": "@player/back",
+            "width": "wrap",
+            "height": "32dp",
+            "hostGlyph": "back"
+          },
+          {
+            "type": "button",
+            "id": "play",
+            "text": "播放",
+            "action": "@player/toggle",
+            "width": "wrap",
+            "height": "32dp",
+            "bind": "player.playLabel",
+            "gesture": "dialSeek"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "button",
+            "id": "more",
+            "text": "更多",
+            "action": "@player/more",
+            "width": "wrap",
+            "height": "32dp"
+          },
+          {
+            "type": "button",
+            "id": "lock",
+            "text": "锁定",
+            "action": "@player/lock",
+            "width": "wrap",
+            "height": "32dp"
+          }
+        ]
+      }
+    ]
+  }
+}

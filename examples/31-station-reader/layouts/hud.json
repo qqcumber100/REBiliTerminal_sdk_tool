@@ -1,0 +1,30 @@
+{
+  "dslVersion": 2,
+  "target": "player.hud",
+  "root": {
+    "type": "row",
+    "gravity": "center",
+    "children": [
+      {
+        "type": "button",
+        "id": "back",
+        "text": "返回",
+        "action": "@player/back"
+      },
+      {
+        "type": "button",
+        "id": "play",
+        "text": "播放",
+        "action": "@player/toggle",
+        "bind": "player.playLabel",
+        "gesture": "dialSeek"
+      },
+      {
+        "type": "button",
+        "id": "more",
+        "text": "更多",
+        "action": "@player/more"
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "colors": {
+    "primary": "#6E522E",
+    "secondary": "#E5BA67",
+    "background": "#262018",
+    "textPrimary": "#FFF6DF",
+    "card": "#322A20"
+  },
+  "layouts": {
+    "player.controls.normal": "layouts/normal.json",
+    "player.controls.more": "layouts/more.json",
+    "player.controls.locked": "layouts/locked.json",
+    "player.controls.fullscreen": "layouts/fullscreen.json",
+    "menu.surface": "layouts/menu.json",
+    "player.hud": "layouts/hud.json"
+  },
+  "settings": [
+    {
+      "id": "panel",
+      "title": "启用角滑快捷面板",
+      "type": "switch",
+      "default": false
+    }
+  ],
+  "nativeModules": {
+    "player.controls_v2": {
+      "playHold": "velocity_seek",
+      "dial": {
+        "slowSecondsPerTurn": 60,
+        "fastSecondsPerTurn": 360
+      }
+    },
+    "menu.wheel_v2": {
+      "paging": "adaptive",
+      "centerPreview": "page",
+      "sectorGapDeg": 0
+    },
+    "message.presentation_v2": {
+      "bubbleRadiusDp": 4,
+      "bubbleInsetDp": 16,
+      "rowGapDp": 8,
+      "ordinaryDialog": {
+        "panelRadiusDp": 4,
+        "rowGapDp": 6
+      }
+    },
+    "navigation.quick_panel_v1": {
+      "enabledSetting": "panel",
+      "corner": "lowerRight",
+      "labels": true,
+      "labelSizeSp": 16,
+      "actions": [
+        "@shortcut/history",
+        "@shortcut/menu"
+      ]
+    }
+  },
+  "light": {
+    "colors": {
+      "background": "#FCF8ED",
+      "surface": "#FFF9EC",
+      "card": "#EFE4CF",
+      "primary": "#624921",
+      "textPrimary": "#2C2518",
+      "textSecondary": "#554B38",
+      "onPrimary": "#FFFFFF",
+      "link": "#5D451F"
+    }
+  }
+}

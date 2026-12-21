@@ -1,0 +1,565 @@
+{
+"actions": ["@action/back", "@action/open_downloads", "@action/open_dynamic", "@action/open_history", "@action/open_menu", "@action/open_myspace", "@action/open_recommend", "@action/open_search", "@action/open_settings", "@action/open_theme_manager", "@action/refresh"],
+"capabilities": ["assets.host_glyphs_v1", "colors.semantic", "dialog.presentation_v1", "effects.ambient_glow", "effects.background_scrim", "effects.glass", "home.dashboard_v1", "input.hardware_v1", "layout.dsl_v2", "layout.template", "layout.variants_v1", "list.surface_v1", "menu.fan_v1", "menu.surface_v1", "menu.wheel_v2", "message.composer_v1", "message.presentation_v2", "motion.transition", "navigation.corner_shortcuts_v1", "navigation.quick_panel_v1", "notice.presentation_v1", "notice.shake_dismiss_v1", "page.native_frame_v1", "page.scroll_overlay_v1", "player.controls_v1", "player.controls_v2", "player.hud_v1", "scope.component", "scope.page", "settings.declarative", "settings.form_v1", "shapes.radius", "shapes.stroke", "theme.module_mix_v1", "theme.partial_v1", "typography.scale", "watch.comfort_v1"],
+"hostGlyphs": ["back", "clock", "pause", "play", "sleep"],
+"inventoryVersion": 1,
+"nativeModules": {
+"menu.wheel_v2": {
+"field": "nativeModules",
+"role": "menu"
+},
+"message.presentation_v2": {
+"field": "nativeModules",
+"role": "message"
+},
+"navigation.quick_panel_v1": {
+"field": "nativeModules",
+"role": "quickPanel"
+},
+"player.controls_v2": {
+"field": "nativeModules",
+"role": "player"
+}
+},
+"nodes": ["button", "card", "column", "grid", "image", "radial", "row", "seek", "slot", "spacer", "stack", "svg", "text"],
+"pages": {
+"article.detail": {
+"actions": ["action_back"],
+"components": ["card", "reply_card", "topbar_title"],
+"forceDark": false,
+"module": "article",
+"regions": ["comments", "tabs", "topbar"],
+"required": ["topbar_back"],
+"templates": ["default"]
+},
+"downloads.list": {
+"actions": ["action_back"],
+"components": ["action_bar", "download_card", "topbar_title"],
+"forceDark": false,
+"module": "local",
+"regions": ["bottom_bar", "list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"dynamic.detail": {
+"actions": ["action_back"],
+"components": ["card", "reply_card", "topbar_title"],
+"forceDark": false,
+"module": "dynamic",
+"regions": ["comments", "tabs", "topbar"],
+"required": ["topbar_back"],
+"templates": ["default"]
+},
+"dynamic.feed": {
+"actions": ["action_back"],
+"components": ["button", "card", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "dynamic",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"favorite.folders": {
+"actions": ["action_back"],
+"components": ["button", "card", "topbar_title"],
+"forceDark": false,
+"module": "user",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"favorite.videos": {
+"actions": ["action_back"],
+"components": ["action_bar", "segmented_bar", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "user",
+"regions": ["bottom_bar", "list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"home.bangumi": {
+"actions": ["action_back"],
+"components": ["segmented_bar", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "home",
+"regions": ["list", "tabs", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"home.follow": {
+"actions": ["action_back"],
+"components": ["topbar_clock", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "home",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"home.hotsearch": {
+"actions": ["action_back"],
+"components": ["button", "card", "topbar_title"],
+"forceDark": false,
+"module": "home",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"home.live": {
+"actions": ["action_back"],
+"components": ["topbar_clock", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "home",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"home.popular": {
+"actions": ["action_back"],
+"components": ["topbar_clock", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "home",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"home.precious": {
+"actions": ["action_back"],
+"components": ["topbar_clock", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "home",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"home.ranking": {
+"actions": ["action_back"],
+"components": ["topbar_clock", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "home",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"home.recommend": {
+"actions": ["action_back", "action_refresh"],
+"components": ["topbar_clock", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "home",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default", "grid"]
+},
+"home.timeline": {
+"actions": ["action_back"],
+"components": ["card", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "home",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"home.watch_later": {
+"actions": ["action_back"],
+"components": ["topbar_clock", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "user",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"live.detail": {
+"actions": ["action_back"],
+"components": ["button", "card", "topbar_title"],
+"forceDark": false,
+"module": "live",
+"regions": ["header", "list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["default"]
+},
+"menu.main": {
+"actions": ["action_back"],
+"components": ["button", "topbar_title"],
+"forceDark": false,
+"module": "navigation",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"message.center": {
+"actions": ["action_back"],
+"components": ["card", "topbar_title", "user_row"],
+"forceDark": false,
+"module": "message",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["default"]
+},
+"message.private": {
+"actions": ["action_back"],
+"components": ["button", "card", "topbar_title"],
+"forceDark": false,
+"module": "message",
+"regions": ["bottom_bar", "list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["default"]
+},
+"page.default": {
+"actions": ["action_back"],
+"components": ["button", "card", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "generic",
+"regions": ["bottom_bar", "list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"page.primary": {
+"actions": ["action_back"],
+"components": ["button", "card", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "generic",
+"regions": ["bottom_bar", "list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"page.secondary": {
+"actions": ["action_back"],
+"components": ["button", "card", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "generic",
+"regions": ["bottom_bar", "list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"player.main": {
+"actions": ["action_back", "action_play_pause"],
+"components": ["player_controls", "player_panel"],
+"forceDark": true,
+"module": "playback",
+"regions": ["controls_bottom", "controls_right", "controls_top", "overlay"],
+"required": ["action_play_pause", "topbar_back"],
+"templates": ["default"]
+},
+"reply.detail": {
+"actions": ["action_back"],
+"components": ["button", "card", "topbar_title"],
+"forceDark": false,
+"module": "reply",
+"regions": ["bottom_bar", "list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["default"]
+},
+"search.main": {
+"actions": ["action_back"],
+"components": ["button", "segmented_bar", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "search",
+"regions": ["list", "search_bar", "tabs", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"settings.appearance": {
+"actions": ["action_back"],
+"components": ["setting_card", "setting_choice", "setting_switch", "topbar_title"],
+"forceDark": false,
+"module": "settings",
+"regions": ["list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["default"]
+},
+"settings.main": {
+"actions": ["action_back"],
+"components": ["button", "setting_card", "topbar_title"],
+"forceDark": false,
+"module": "settings",
+"regions": ["list", "search_bar", "topbar"],
+"required": ["topbar_back"],
+"templates": ["default"]
+},
+"user.history": {
+"actions": ["action_back"],
+"components": ["action_bar", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "user",
+"regions": ["bottom_bar", "list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["compact", "default"]
+},
+"user.myspace": {
+"actions": ["action_back"],
+"components": ["button", "card", "topbar_title"],
+"forceDark": false,
+"module": "user",
+"regions": ["header", "list", "topbar"],
+"required": ["topbar_back"],
+"templates": ["default"]
+},
+"user.profile": {
+"actions": ["action_back"],
+"components": ["card", "segmented_bar", "topbar_title", "video_card"],
+"forceDark": false,
+"module": "user",
+"regions": ["list", "tabs", "topbar"],
+"required": ["topbar_back"],
+"templates": ["default"]
+},
+"video.detail": {
+"actions": ["action_back", "action_coin", "action_favorite", "action_like", "action_play", "action_watch_later"],
+"components": ["action_bar", "reply_card", "segmented_bar", "video_header"],
+"forceDark": false,
+"module": "video",
+"regions": ["actions", "comments", "header", "tabs", "topbar"],
+"required": ["action_play", "topbar_back"],
+"templates": ["compact", "default"]
+}
+},
+"surfaces": {
+"list.surface.dynamic.feed": {
+"actions": [],
+"page": "dynamic.feed",
+"requires": "list.surface_v1",
+"shapes": ["rect", "round", "square"]
+},
+"list.surface.ext.example.catalog": {
+"actions": [],
+"page": "ext.example.catalog",
+"requires": "list.surface_v1",
+"shapes": ["rect", "round", "square"]
+},
+"list.surface.favorite.folders": {
+"actions": [],
+"page": "favorite.folders",
+"requires": "list.surface_v1",
+"shapes": ["rect", "round", "square"]
+},
+"list.surface.favorite.videos": {
+"actions": [],
+"page": "favorite.videos",
+"requires": "list.surface_v1",
+"shapes": ["rect", "round", "square"]
+},
+"list.surface.home.follow": {
+"actions": [],
+"page": "home.follow",
+"requires": "list.surface_v1",
+"shapes": ["rect", "round", "square"]
+},
+"list.surface.home.hotsearch": {
+"actions": [],
+"page": "home.hotsearch",
+"requires": "list.surface_v1",
+"shapes": ["rect", "round", "square"]
+},
+"list.surface.home.live": {
+"actions": [],
+"page": "home.live",
+"requires": "list.surface_v1",
+"shapes": ["rect", "round", "square"]
+},
+"list.surface.home.recommend": {
+"actions": [],
+"page": "home.recommend",
+"requires": "list.surface_v1",
+"shapes": ["rect", "round", "square"]
+},
+"list.surface.home.watch_later": {
+"actions": [],
+"page": "home.watch_later",
+"requires": "list.surface_v1",
+"shapes": ["rect", "round", "square"]
+},
+"list.surface.user.history": {
+"actions": [],
+"page": "user.history",
+"requires": "list.surface_v1",
+"shapes": ["rect", "round", "square"]
+},
+"menu.surface": {
+"actions": [],
+"page": "menu.main",
+"requires": "menu.surface_v1",
+"shapes": ["round"]
+},
+"native.frame.article.detail": {
+"actions": [],
+"page": "article.detail",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.downloads.list": {
+"actions": [],
+"page": "downloads.list",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.dynamic.detail": {
+"actions": [],
+"page": "dynamic.detail",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.dynamic.feed": {
+"actions": [],
+"page": "dynamic.feed",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.ext.example.catalog": {
+"actions": [],
+"page": "ext.example.catalog",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.favorite.folders": {
+"actions": [],
+"page": "favorite.folders",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.favorite.videos": {
+"actions": [],
+"page": "favorite.videos",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.home.bangumi": {
+"actions": [],
+"page": "home.bangumi",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.home.follow": {
+"actions": [],
+"page": "home.follow",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.home.hotsearch": {
+"actions": [],
+"page": "home.hotsearch",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.home.live": {
+"actions": [],
+"page": "home.live",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.home.popular": {
+"actions": [],
+"page": "home.popular",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.home.precious": {
+"actions": [],
+"page": "home.precious",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.home.ranking": {
+"actions": [],
+"page": "home.ranking",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.home.recommend": {
+"actions": [],
+"page": "home.recommend",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.home.timeline": {
+"actions": [],
+"page": "home.timeline",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.home.watch_later": {
+"actions": [],
+"page": "home.watch_later",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.live.detail": {
+"actions": [],
+"page": "live.detail",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.message.center": {
+"actions": [],
+"page": "message.center",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.reply.detail": {
+"actions": [],
+"page": "reply.detail",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.search.main": {
+"actions": [],
+"page": "search.main",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.user.history": {
+"actions": [],
+"page": "user.history",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.user.myspace": {
+"actions": [],
+"page": "user.myspace",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.user.profile": {
+"actions": [],
+"page": "user.profile",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"native.frame.video.detail": {
+"actions": [],
+"page": "video.detail",
+"requires": "page.native_frame_v1",
+"shapes": ["rect", "round", "square"]
+},
+"player.controls.fullscreen": {
+"actions": ["@player/back", "@player/danmaku", "@player/fullscreen", "@player/lock", "@player/loop", "@player/more", "@player/quality", "@player/rotate", "@player/seek_back", "@player/seek_forward", "@player/speed", "@player/subtitles", "@player/time_display", "@player/toggle", "@player/volume_down", "@player/volume_up"],
+"page": "player.main",
+"requires": "player.controls_v1",
+"shapes": ["rect", "round", "square"]
+},
+"player.controls.locked": {
+"actions": [],
+"page": "player.main",
+"requires": "player.controls_v1",
+"shapes": ["rect", "round", "square"]
+},
+"player.controls.more": {
+"actions": ["@player/back", "@player/danmaku", "@player/fullscreen", "@player/lock", "@player/loop", "@player/more", "@player/quality", "@player/rotate", "@player/seek_back", "@player/seek_forward", "@player/speed", "@player/subtitles", "@player/time_display", "@player/toggle", "@player/volume_down", "@player/volume_up"],
+"page": "player.main",
+"requires": "player.controls_v1",
+"shapes": ["rect", "round", "square"]
+},
+"player.controls.normal": {
+"actions": ["@player/back", "@player/danmaku", "@player/fullscreen", "@player/lock", "@player/loop", "@player/more", "@player/quality", "@player/rotate", "@player/seek_back", "@player/seek_forward", "@player/speed", "@player/subtitles", "@player/time_display", "@player/toggle", "@player/volume_down", "@player/volume_up"],
+"page": "player.main",
+"requires": "player.controls_v1",
+"shapes": ["rect", "round", "square"]
+},
+"player.hud": {
+"actions": ["@player/back", "@player/danmaku", "@player/lock", "@player/loop", "@player/more", "@player/quality", "@player/seek_back", "@player/seek_forward", "@player/speed", "@player/toggle", "@player/volume_down", "@player/volume_up"],
+"page": "player.main",
+"requires": "player.hud_v1",
+"shapes": ["round"]
+}
+},
+"syntheticPages": ["ext.example.catalog"],
+"themeSchema": 1
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "org.example.orbit_native",
+  "name": "腕上轨道",
+  "author": "REBili SDK examples",
+  "version": "1.0.0",
+  "requires": [
+    "layout.dsl_v2",
+    "player.controls_v1",
+    "menu.surface_v1",
+    "menu.fan_v1",
+    "player.hud_v1"
+  ],
+  "optional": [
+    "assets.host_glyphs_v1",
+    "player.controls_v2",
+    "menu.wheel_v2",
+    "message.presentation_v2",
+    "navigation.quick_panel_v1"
+  ],
+  "supportedScopes": [
+    "page"
+  ],
+  "moduleExports": [
+    "player",
+    "menu",
+    "palette"
+  ]
+}
