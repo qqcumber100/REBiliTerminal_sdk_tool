@@ -17,7 +17,6 @@
         "width": "40dp",
         "height": "32dp",
         "bg": "#4D262626",
-        "radiusDp": 16,
         "textColor": "#FFFFFF",
         "textSizeSp": 10
       }

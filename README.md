@@ -84,7 +84,7 @@ rebili-sdk theme push dist/ocean.rebtheme --json
 
 [Qookie 圆屏播放器](examples/32-qookie-player/)：按 `-UI-` 图纸移植的圆屏轨道 HUD（8 键非均角轨道、顶部弧胶囊、`更多` 展开弧槽），只用 `player.hud_v1` 与单态 `visibleWhen`。
 
-[Qookie 轮盘主菜单](examples/33-qookie-wheel-menu/) / [Qookie 扇叶主菜单](examples/34-qookie-fan-menu/)：按终端已落地的 `WheelMenuView` / `QookieWheelPaging` 移植（1.25 倍整盘缩放、扇叶外缘 180 铺满溢出、固定 12 点/6 点循环翻页），`menu.surface_v1` + `menu.wheel_v2`（扇叶另加 `menu.fan_v1`）；中心关闭键由同包 `menu.main` 页面骨架叠层实现（`@action/back`）。
+[Qookie 轮盘主菜单](examples/33-qookie-wheel-menu/) / [Qookie 扇叶主菜单](examples/34-qookie-fan-menu/)：按终端已落地的 `WheelMenuView` / `QookieWheelPaging` 移植（1.25 倍整盘缩放、轮盘为圆形按钮、扇叶整片扇区即按钮、扇叶外缘 180 铺满溢出、固定 12 点/6 点循环翻页），`menu.surface_v1` + `menu.wheel_v2`（扇叶另加 `menu.fan_v1`）；中心关闭键由同包 `menu.main` 页面骨架叠层实现（`@action/back`）。
 
 ```sh
 rebili-sdk theme validate examples/09-orbit-controls --json
