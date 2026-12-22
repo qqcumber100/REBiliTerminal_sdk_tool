@@ -15,7 +15,8 @@
     "link": "#FF9CBE"
   },
   "layouts": {
-    "menu.surface": "layouts/menu.json"
+    "menu.surface": "layouts/menu.json",
+    "menu.main": "layouts/menu-main.json"
   },
   "nativeModules": {
     "menu.wheel_v2": {

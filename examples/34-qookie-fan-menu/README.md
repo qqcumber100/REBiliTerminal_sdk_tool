@@ -14,7 +14,7 @@
 | 内半径 | `rin=56` | `FAN_INNER_R=56`（约 37.1dp） | `innerRadiusFraction: 0.318`（`56/176`）；宿主会用中心保护 `max(保护半径≈46dp, 37.1dp)` 抬高实际内径，见差异 |
 | 扇叶底色/描边 | 无填充 | `sectorFill = 0x4D262626`、`sectorStroke = #363636` 0.5dp；分隔线 `light`（白 40%）粗 1.5 从 56 画到 180 | 扇叶底色用模板 `bg: #4D262626`；宿主扇叶只填色不描边，用 `sectorGapDeg: 2` 的 2° 缝隙表现分隔 |
 | 图标 | 中径 112，放大 1.35 | `FAN_RING=112`，仍按 `BUTTON_R×0.62` 绘制（约 31dp 直径）；高亮 tint 主题色 | 标签节点中心放在 112 设计中径（约 74.1dp）：`radiusFraction 0.816`；图标为宿主 `showIcons` 14dp |
-| 中心关闭键 | `rin=56` 圆 + `rin-8=48` 内圈 + X（半长 26） | 外圈 56 仅分割线 + `CANCEL_INNER_R=48` 按钮（`icon_qookie_close`） | 宿主固定 76dp 中心区（页码/名称 + 「原生菜单」退路） |
+| 中心关闭键 | `rin=56` 圆 + `rin-8=48` 内圈 + X（半长 26） | 外圈 56 仅分割线 + `CANCEL_INNER_R=48` 按钮（`icon_qookie_close`） | `layouts/menu-main.json` 在 `menu_items` 槽上叠层：`74.2dp` 分割环 + `63.6dp` 圆底按钮（`@action/back`）+ `39.4dp` 圆头 X；见下方说明 |
 | 名称 | 无 | 可选常驻 10sp、最多 2 字、半径 `FAN_RING+38+12=162`（默认关）；长按 350ms 中心显示名称 | 宿主模板按钮自带 `menu.label` 文字，见差异 |
 | 分页 | 无 | `QookieWheelPaging`：≤8 一页；>8 每页 6 内容 + 12 点上翻 / 6 点下翻，循环 | `pageSize: 8` + `paging: "fixedPolesCyclic"` |
 | 按压/转场 | 无 | 按压 0.86 缩小 + `0x45` 白叠层；表冠滚动 ±45°；翻页 alpha 淡入 | 宿主原生按压态 |
@@ -22,8 +22,10 @@
 ## 关键文件
 
 - `manifest.json`：`requires: layout.dsl_v2, menu.surface_v1, menu.fan_v1`（扇叶必须声明 `menu.fan_v1`）；`optional: menu.wheel_v2`；`moduleExports: ["menu"]`。
-- `theme.json`：Qookie 配色 + `nativeModules.menu.wheel_v2 = { paging: fixedPolesCyclic, centerPreview: label, innerRadiusFraction: 0.318, outerRadiusFraction: 1.0, sectorGapDeg: 2 }`。
+- `theme.json`：Qookie 配色 + `nativeModules.menu.wheel_v2 = { paging: fixedPolesCyclic, centerPreview: label, innerRadiusFraction: 0.318, outerRadiusFraction: 1.0, sectorGapDeg: 2 }`；`layouts` 同时声明 `menu.surface` 与 `menu.main`。
 - `layouts/menu.json`：`menu.surface` 根 `radial`，`items: menu.enabled`、`pageSize: 8`、`activation: tap`、`showIcons: true`、`menuGeometry: fan`、`radiusFraction: 0.816`、`bg: $transparent`；模板 `bind: menu.label`、`40×32dp`、`bg #4D262626`（宿主扇叶模式下该底色只取作扇叶填充，按钮矩形底会被清掉）、文字 10sp `#FFFFFF`。
+- `layouts/menu-main.json`：`menu.main` 整页骨架，根 `stack` 叠 `slot(menu_items)` → `assets/icons/center_ring.svg`（74.2dp）→ 63.6dp 圆底按钮（`action: @action/back`、`#131313` + `#363636` 0.5dp）→ `assets/icons/ic_close.svg`（39.4dp，白）。
+- `assets/icons/center_ring.svg`、`assets/icons/ic_close.svg`：中心分割环（`CANCEL_R=56` × 0.662）与圆头 X（终端 `icon_qookie_close`，24 viewBox / 6→18 / 2.6 线宽转填充轮廓）。
 
 几何换算（233dp 圆屏）：`112 × 0.662 = 74.13dp`；按钮对角线 `√(40²+32²)=51.23dp`；`(233−51.23)/2 × 0.816 = 74.15dp`。扇叶内径 `56 × 0.662 = 37.07dp`，占屏半径 `116.5dp` 的 `0.318`。
 
@@ -32,10 +34,11 @@
 1. **扇叶描边**：宿主 `MenuFanBlades` 只用单色 `Paint.Style.STROKE` 画环带，没有描边通道；`sectorGapDeg: 0` 时 8 片会融成整圈，因此用 `2°` 缝隙替代终端的 0 间隙 + `#363636` 0.5dp 分隔线。扇叶填充色、内/外径与终端一致。
 2. **内径被中心保护抬高**：宿主中心固定 `76dp` 宽（页码/名称 + 「原生菜单」），`protectedCenter ≈ 46dp` 大于终端 `56` 设计的 `37.1dp`，实际扇叶内缘从约 46dp 开始（终端 `R=48/56` 中心圆也在 32~37dp 附近，观感接近）。
 3. **外径上限**：协议 `outerRadiusFraction ≤ 1.0`，终端 `FAN_OUTER_R=180` 的 1.023 超出部分被裁到屏幕边缘。
-4. **标签位置**：终端图标在扇叶中径、名称可选地放在更外侧（半径 162，默认关）；宿主把 `menu.label` 文字与 14dp 图标直接放进扇叶中径的模板按钮内（宿主要求按钮必须带文字）。中心固定「原生菜单」替代 X 关闭键。
+4. **标签位置**：终端图标在扇叶中径、名称可选地放在更外侧（半径 162，默认关）；宿主把 `menu.label` 文字与 14dp 图标直接放进扇叶中径的模板按钮内（宿主要求按钮必须带文字）。
 5. **少于 8 项**：宿主扇叶数量 = 当前页可见格数，会均分成 6 片等；终端固定 8 片、空槽不画。超过 8 项时固定两极 + 6 内容与终端 `QookieWheelPaging` 完全一致。
 6. 长按只预览不触发、推荐长按刷新、表冠整盘旋转、翻页淡入、按压缩小等交互细节由宿主原生行为接管，菜单协议未暴露参数。
 7. 根背景 `$transparent`，预览图深色衬底仅作展示。
+8. **中心关闭键通过 `menu.main` 骨架实现**：`menu.surface` 协议不允许主题在中心放按钮（宿主固定 `76dp` 中心区：页码/名称 + 「原生菜单」）。本包在同一包内提供 `menu.main` 布局（`menu_items` 槽 + `stack` 叠层），按终端 `CANCEL_R=56 / CANCEL_INNER_R=48` 画 `74.2dp` 分割环、`63.6dp` 圆底按钮与 `39.4dp` 圆头 X；按钮 `@action/back` → `Activity.finish()`，与终端 `onCancel()` 一致。圆底用不透明 `#131313`（终端 30% `#4D262626` 叠 `#0B0B0B` 的合成色）盖住宿主固定文案。若只在混搭中单独选 `menu` 模块，宿主只取 `menu.surface` 不挂 `menu.main`，中心回到宿主「原生菜单」文本。
 
 ## 构建与校验
 

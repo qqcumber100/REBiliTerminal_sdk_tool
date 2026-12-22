@@ -1,0 +1,43 @@
+{
+  "dslVersion": 2,
+  "target": "menu.main",
+  "root": {
+    "type": "stack",
+    "width": "match",
+    "height": "match",
+    "children": [
+      {
+        "type": "slot",
+        "slot": "menu_items",
+        "width": "match",
+        "height": "match"
+      },
+      {
+        "type": "svg",
+        "svgAsset": "assets/icons/center_ring.svg",
+        "width": "74.2dp",
+        "height": "74.2dp",
+        "layoutGravity": "center"
+      },
+      {
+        "type": "button",
+        "action": "@action/back",
+        "width": "63.6dp",
+        "height": "63.6dp",
+        "bg": "#131313",
+        "radiusDp": 31.8,
+        "strokeDp": 0.5,
+        "strokeColor": "#363636",
+        "layoutGravity": "center"
+      },
+      {
+        "type": "svg",
+        "svgAsset": "assets/icons/ic_close.svg",
+        "width": "39.4dp",
+        "height": "39.4dp",
+        "layoutGravity": "center",
+        "svgTint": "#FFFFFF"
+      }
+    ]
+  }
+}
