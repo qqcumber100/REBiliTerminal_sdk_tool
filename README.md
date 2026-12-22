@@ -71,7 +71,7 @@ rebili-sdk theme push dist/ocean.rebtheme --json
 | [`docs/host-contracts.md`](docs/host-contracts.md) | 宿主公开页面 / 6 组件 / 8 动作 / 2 插槽 / 宿主能力 / 20 `bindTarget` 参考 |
 | [`docs/plugin-architecture-roadmap.md`](docs/plugin-architecture-roadmap.md) | 主题插件、通用扩展与播放源插件演进边界 |
 | [圆屏舒适度与静态效果](docs/watch-comfort-v1.md) | 圆屏留白、设备大字和高对比、低电量降级与 CLI 检查 |
-| [`examples/`](examples/) | 参考工程（含多文件主题、两种播放器 HUD、轮盘与扇叶菜单） |
+| [`examples/`](examples/) | 参考工程（含多文件主题、两种播放器 HUD、轮盘与扇叶菜单、Qookie 私信输入区） |
 | [`schemas/`](schemas/) | `manifest.schema.json` 与 `theme.schema.json`（Draft 2020-12） |
 
 [表冠与方向键](docs/hardware-input-v1.md)：为原生列表、点播进度和焦点导航设定可选步距或模式。附[可打包示例](docs/examples/hardware-input/)，不会改动系统键。
@@ -85,6 +85,8 @@ rebili-sdk theme push dist/ocean.rebtheme --json
 [Qookie 圆屏播放器](examples/32-qookie-player/)：按 `-UI-` 图纸移植的圆屏轨道 HUD（8 键非均角轨道、顶部弧胶囊、`更多` 展开弧槽），只用 `player.hud_v1` 与单态 `visibleWhen`。
 
 [Qookie 轮盘主菜单](examples/33-qookie-wheel-menu/) / [Qookie 扇叶主菜单](examples/34-qookie-fan-menu/)：按终端已落地的 `WheelMenuView` / `QookieWheelPaging` 移植（1.25 倍整盘缩放、轮盘为圆形按钮、扇叶整片扇区即按钮、扇叶外缘 180 铺满溢出、固定 12 点/6 点循环翻页），`menu.surface_v1` + `menu.wheel_v2`（扇叶另加 `menu.fan_v1`）；中心关闭键由同包 `menu.main` 页面骨架叠层实现（`@action/back`）。
+
+[Qookie 圆屏私信](examples/35-qookie-message/)：按终端 `PrivateMsgActivity` / `BowSendButton` 与 README §⑥ 移植的内联私信输入区（居中启动器、`工具 图片/表情/换行/快捷短语`、`新消息回底`）与气泡/弹层几何，只用 `message.composer_v1` + `message.presentation_v2`；弓形发送键等协议外造型与逐按钮配色记为已知差异。
 
 ```sh
 rebili-sdk theme validate examples/09-orbit-controls --json

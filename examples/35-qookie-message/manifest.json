@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "org.qookie.message",
+  "name": "Qookie 圆屏私信",
+  "author": "Qookie 主题移植",
+  "version": "1.0.0",
+  "requires": [
+    "message.composer_v1"
+  ],
+  "optional": [
+    "message.presentation_v2"
+  ],
+  "supportedScopes": [
+    "page"
+  ]
+}
