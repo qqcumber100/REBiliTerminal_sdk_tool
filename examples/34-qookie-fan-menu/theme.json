@@ -1,0 +1,42 @@
+{
+  "colors": {
+    "primary": "#FE679A",
+    "primaryDark": "#C2185B",
+    "primaryLight": "#FF9CBE",
+    "secondary": "#E8A0BC",
+    "background": "#0B0B0B",
+    "surface": "#1C1C1C",
+    "card": "#262626",
+    "textPrimary": "#EBE0E2",
+    "textSecondary": "#999999",
+    "onPrimary": "#FFFFFF",
+    "onSurface": "#EBE0E2",
+    "error": "#FF5722",
+    "link": "#FF9CBE"
+  },
+  "layouts": {
+    "menu.surface": "layouts/menu.json"
+  },
+  "nativeModules": {
+    "menu.wheel_v2": {
+      "paging": "fixedPolesCyclic",
+      "centerPreview": "label",
+      "innerRadiusFraction": 0.318,
+      "outerRadiusFraction": 1.0,
+      "sectorGapDeg": 2
+    }
+  },
+  "light": {
+    "colors": {
+      "primary": "#FE679A",
+      "secondary": "#E8A0BC",
+      "background": "#0B0B0B",
+      "surface": "#1C1C1C",
+      "card": "#262626",
+      "textPrimary": "#EBE0E2",
+      "textSecondary": "#999999",
+      "onPrimary": "#FFFFFF",
+      "link": "#FF9CBE"
+    }
+  }
+}

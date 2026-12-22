@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "org.qookie.menu_wheel",
+  "name": "Qookie 轮盘主菜单",
+  "author": "Qookie 主题移植",
+  "version": "1.0.0",
+  "requires": [
+    "layout.dsl_v2",
+    "menu.surface_v1"
+  ],
+  "optional": [
+    "menu.wheel_v2"
+  ],
+  "supportedScopes": [
+    "page"
+  ],
+  "moduleExports": [
+    "menu"
+  ]
+}
